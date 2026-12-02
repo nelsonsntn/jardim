@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1ece3">
+<meta name="color-scheme" content="light dark">
+<title>Jardim</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jardim">
+<style>
+:root{
+  --linho:#f1ece3; --cartao:#fbf8f2; --tinta:#2b2620; --suave:#6b6257; --linha:#ddd4c6;
+  --terra:#7d6a4f; --terra-texto:#ffffff; --sulco:#e6ddcf;
+  --n-sombra:#5f6a6f; --n-passagens:#7d6a4f; --n-mesa:#9a6a3a; --n-fechado:#9b9184;
+  --f-bg:var(--linho); --f-paper:var(--cartao); --f-ink:var(--tinta); --f-muted:var(--suave); --f-line:var(--linha);
+  --f-acento:var(--terra); --f-acento-texto:var(--terra-texto); --f-sombra:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+  --letra:17px; color-scheme:light dark;
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --linho:#191714; --cartao:#24211d; --tinta:#efe8dc; --suave:#aea493; --linha:#39342d;
+    --terra:#c4ab85; --terra-texto:#191714; --sulco:#2c2823;
+    --n-sombra:#a3b0b5; --n-passagens:#c4ab85; --n-mesa:#d6a46f; --n-fechado:#7d7466; --f-sombra:none;
+  }
+}
+:root[data-theme="dark"]{
+  --linho:#191714; --cartao:#24211d; --tinta:#efe8dc; --suave:#aea493; --linha:#39342d;
+  --terra:#c4ab85; --terra-texto:#191714; --sulco:#2c2823;
+  --n-sombra:#a3b0b5; --n-passagens:#c4ab85; --n-mesa:#d6a46f; --n-fechado:#7d7466; --f-sombra:none;
+}
+:root[data-letra="grande"]{--letra:19px}
+:root[data-letra="maior"]{--letra:21px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--linho);color:var(--tinta)}
+body{font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:var(--letra);line-height:1.45;-webkit-text-size-adjust:100%}
+main{max-width:680px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+h2{font-size:22px;margin:6px 0 10px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 10px}
+a{color:var(--terra)}
+button,.btn{font:inherit;font-size:16px;font-weight:600;border-radius:12px;padding:10px 16px;border:1px solid var(--linha);background:var(--cartao);color:var(--tinta);cursor:pointer;text-decoration:none;-webkit-text-fill-color:currentColor}
+button.pri,.btn.pri{background:var(--terra);color:var(--terra-texto);border-color:var(--terra)}
+button.leve{background:none;border-color:transparent;color:var(--suave);padding:8px 10px}
+button:disabled{opacity:.45;cursor:default}
+input,textarea,select{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--linha);background:var(--cartao);color:var(--tinta)}
+textarea{min-height:84px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--terra);transform:scale(1.25);margin:0 10px 0 2px;flex:none}
+input[type=range]{accent-color:var(--terra);padding:0;border:0;background:none}
+label{display:block}
+.discreto{color:var(--suave)}
+.peq{font-size:14px}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:14px 16px;margin:0 0 12px;box-shadow:var(--f-sombra)}
+.cartao .etq{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:2px}
+button.cartao{display:block;width:100%;text-align:left;font-weight:400}
+.linha-botoes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.campo{margin:0 0 12px}
+.campo>span{display:block;font-size:14px;color:var(--suave);margin:0 0 4px}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.marca{display:flex;align-items:center;padding:8px 2px;border-bottom:1px solid var(--linha)}
+.marca:last-child{border-bottom:0}
+details{border:1px solid var(--linha);border-radius:12px;padding:8px 12px;margin:0 0 10px;background:var(--cartao)}
+details>summary{cursor:pointer;font-weight:600;padding:4px 0}
+details[open]>summary{margin-bottom:8px}
+.vazio{color:var(--suave);font-style:italic}
+/* faixa da Sombra */
+.sombra-faixa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.sombra-faixa button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-color:color-mix(in srgb,var(--n-sombra) 45%,transparent);background:color-mix(in srgb,var(--n-sombra) 12%,var(--cartao));padding:9px 14px}
+.sombra-faixa small{font-weight:400;color:var(--suave);font-size:13px}
+/* leituras */
+.leitura{border-left:3px solid var(--terra);padding:4px 0 4px 14px;margin:8px 0 12px}
+.leitura .txt{white-space:pre-line;font-family:Fraunces,Georgia,serif;font-size:1.05em;line-height:1.5}
+.leitura .ref{font-size:13px;color:var(--suave);margin-top:6px}
+.leitura details{margin-top:8px;font-size:15px;padding:4px 10px}
+.leitura details .txt{font-size:15px}
+/* tela cheia */
+#tela{display:none;position:fixed;inset:0;z-index:20;background:var(--linho);overflow:auto;-webkit-overflow-scrolling:touch}
+body.na-tela #tela{display:block}
+body.na-tela main{display:none}
+.tela-in{max-width:680px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(110px + env(safe-area-inset-bottom))}
+.tela-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.tela-topo .kick{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--terra));font-weight:600}
+.tela-nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--linho) 30%);padding:18px 16px calc(14px + env(safe-area-inset-bottom));z-index:21}
+.tela-nav>div{max-width:680px;margin:0 auto;display:flex;gap:10px;justify-content:space-between}
+.tela-nav button{flex:1}
+.passo{font-size:1.12em;line-height:1.5}
+.barra{display:flex;gap:4px;margin:0 0 14px}
+.barra span{flex:1;height:5px;border-radius:3px;background:var(--linha)}
+.barra span.on{background:var(--c,var(--terra))}
+.barra span.feito{background:color-mix(in srgb,var(--c,var(--terra)) 45%,var(--linha))}
+.regua{display:flex;align-items:center;gap:12px;margin:14px 0}
+.regua output{font-family:Fraunces,Georgia,serif;font-size:34px;min-width:44px;text-align:center}
+/* roteiro do condutor */
+.tempos{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 16px}
+.tempos span{font-size:12px;padding:3px 8px;border-radius:999px;border:1px solid var(--linha);color:var(--suave)}
+.tempos span.on{background:var(--tinta);color:var(--linho);border-color:var(--tinta)}
+.fala{font-family:Fraunces,Georgia,serif;font-size:clamp(24px,6.2vw,32px);line-height:1.3;margin:6px 0 14px}
+.rot-leitura .txt{font-size:clamp(21px,5.4vw,27px)}
+.relogio{font-family:Fraunces,Georgia,serif;font-size:56px;text-align:center;margin:18px 0;color:var(--suave)}
+.contador{font-size:15px;color:var(--suave);margin:10px 0}
+/* montador */
+.tempo-mont summary{display:flex;justify-content:space-between;gap:8px}
+.tempo-mont .peca{display:flex;align-items:flex-start;padding:8px 0;border-top:1px solid var(--linha);font-weight:400}
+.tempo-mont .peca:first-of-type{border-top:0}
+.tempo-mont .peca div{flex:1}
+.tempo-mont .peca small{display:block;color:var(--suave);font-size:13px;line-height:1.3}
+.soma{position:sticky;top:0;z-index:2;background:var(--linho);padding:8px 0;font-weight:600}
+/* abas internas */
+.subabas{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding-bottom:2px}
+.subabas button{flex:none;padding:6px 12px;font-size:14px;border-radius:999px}
+.subabas button[aria-selected="true"]{background:var(--tinta);color:var(--linho);border-color:var(--tinta)}
+.epigrafe{margin:22px 4px 0;font-family:Fraunces,Georgia,serif;font-size:15px;color:var(--suave);line-height:1.45}
+.epigrafe small{display:block;font-family:"Source Sans 3",sans-serif;font-size:12px;margin-top:4px}
+.sulcos{height:10px;border-radius:6px;margin:4px 0 16px;background:repeating-linear-gradient(90deg,var(--sulco) 0 10px,transparent 10px 16px)}
+#imp{display:none}
+@media print{
+  body *{visibility:hidden!important}
+  #imp,#imp *{visibility:visible!important}
+  #imp{display:block!important;position:absolute;left:0;top:0;width:100%;color:#000;background:#fff;font-family:Georgia,serif;padding:0 8mm}
+  #imp h1{font-size:22pt;margin:0 0 2mm}
+  #imp .sub{font-size:12pt;color:#444;margin:0 0 8mm}
+  #imp .lt{page-break-inside:avoid;margin:0 0 10mm}
+  #imp .lt h2{font-size:15pt;margin:0 0 3mm}
+  #imp .lt .txt{white-space:pre-line;font-size:15pt;line-height:1.5}
+  #imp .lt .ref{font-size:10pt;color:#555;margin-top:3mm}
+}
+/*FAMILIA-CSS-INICIO*/
+/* =====================================================================
+   FAMÍLIA DOS APPS (Clareira, Mirante, Coxia, Oficina)
+   Arquivo-mestre: Projetos Claude/familia/familia.css
+   É copiado para dentro de cada app por familia/aplicar.py, entre as
+   marcas FAMILIA-CSS. Não edite a cópia dentro do app: edite aqui e rode
+   o script de novo.
+   Cada app define, antes deste bloco, as variáveis:
+     --f-bg --f-paper --f-ink --f-muted --f-line --f-acento --f-acento-texto --f-sombra
+   ===================================================================== */
+:root{--f-serif:Fraunces,Georgia,serif;--f-sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;--f-ouro:#b98a3a}
+
+/* ---------- cabeçalho: nome, subtítulo e ⚙ ---------- */
+.f-cab{position:relative;margin:0 0 12px}
+.f-cab h1{font-family:var(--f-serif);font-weight:600;letter-spacing:-.01em;font-size:clamp(28px,6vw,34px);line-height:1.1;margin:0;padding-right:52px;color:var(--f-ink)}
+.f-cab p{margin:4px 0 0;color:var(--f-muted);font-size:15px;line-height:1.35;padding-right:52px}
+.f-cfg{position:absolute;top:0;right:0;width:42px;height:42px;padding:0;border-radius:999px;border:1px solid var(--f-line);background:var(--f-paper);color:var(--f-ink);font-size:21px;line-height:1;cursor:pointer}
+.f-cfg[aria-current="page"]{background:var(--f-ink);color:var(--f-paper)}
+
+/* ---------- abas em pílula ---------- */
+.f-abas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--f-paper);border:1px solid var(--f-line);border-radius:999px;padding:4px;margin:0 0 12px}
+.f-abas button{border:0;background:none;color:var(--f-muted);font:inherit;font-family:var(--f-sans);font-weight:600;font-size:15px;padding:8px 4px;border-radius:999px;cursor:pointer;white-space:nowrap;-webkit-text-fill-color:currentColor}
+.f-abas button[aria-selected="true"]{background:var(--f-ink);color:var(--f-paper)}
+@media (max-width:400px){.f-abas button{font-size:14px;padding:8px 2px}}
+
+/* ---------- faixa de socorro ---------- */
+.f-socorro{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font:inherit;text-align:left;border-radius:12px;padding:10px 14px;margin:0 0 14px;cursor:pointer;border:1px solid color-mix(in srgb,var(--f-sc) 50%,transparent);background:color-mix(in srgb,var(--f-sc) 15%,var(--f-paper));color:var(--f-ink)}
+.f-socorro b{font-weight:600}
+.f-socorro small{display:block;color:var(--f-muted);font-size:13px}
+.f-socorro>span:last-child{font-size:22px;color:var(--f-sc)}
+
+/* ---------- linha do dia e rótulos ---------- */
+.f-dia{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;justify-content:space-between;margin:4px 2px 10px}
+.f-dia h2{font-family:var(--f-serif);font-weight:600;font-size:20px;margin:0}
+.f-dia span{color:var(--f-muted);font-size:14px}
+.f-rot{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--f-muted);font-weight:600;margin:18px 2px 8px}
+
+/* ---------- cartas (as mesmas da Clareira, só a frente) ---------- */
+.f-mao{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;margin:0 0 14px}
+.f-mao.mini{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.f-mao.mini .f-carta{padding:10px 8px 7px}
+.f-mao.mini .fc-canto{font-size:11px}
+.f-slot{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f-slot>small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--f-muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-carta{position:relative;aspect-ratio:2/3;width:100%;border-radius:14px;background:var(--f-paper);border:1px solid var(--f-line);box-shadow:var(--f-sombra);display:flex;flex-direction:column;padding:12px 11px 9px;overflow:hidden;cursor:pointer;text-align:center;color:var(--f-ink);font:inherit;font-family:var(--f-sans);-webkit-text-fill-color:currentColor;transition:transform .15s}
+.f-carta:hover{transform:translateY(-2px)}
+.f-carta:focus-visible{outline:3px solid var(--f-ouro);outline-offset:2px}
+.f-carta::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.fc-canto{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--c);font-weight:600;font-size:12px;text-align:right;line-height:1.15}
+.fc-canto svg{width:18px;height:18px;flex:none}
+.fc-emb{flex:1;display:flex;align-items:center;justify-content:center;color:var(--c);min-height:0}
+.fc-emb svg{width:46%;max-width:80px;max-height:100%;opacity:.9}
+.f-carta h3{font-family:var(--f-serif);font-weight:600;margin:0;font-size:16px;line-height:1.15;letter-spacing:-.01em}
+.fc-sub{font-size:10.5px;color:var(--c);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-top:4px;line-height:1.25}
+.fc-meta{font-size:11.5px;color:var(--f-muted);margin-top:3px}
+.fc-passo{font-size:11px;line-height:1.3;color:var(--f-muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fc-dots{letter-spacing:1px;font-size:10px;color:var(--c);margin-top:4px}
+.f-mao.mini .f-carta h3{font-size:14px}
+.f-mao.mini .fc-passo{display:none}
+.f-carta.feita{filter:saturate(.4)}
+.f-carta.feita>*{opacity:.75}
+.f-carta.feita::after{content:"✓";position:absolute;right:10px;bottom:4px;font-size:20px;color:var(--c);font-weight:700}
+.f-carta.fechada{cursor:default;box-shadow:none;background:transparent;border-style:dashed}
+.f-carta.fechada>*{opacity:.5}
+.f-carta.fechada:hover{transform:none}
+.f-carta.destaque{outline:2px solid var(--c);outline-offset:2px}
+
+/* ---------- ficha (abre ao tocar numa carta) ---------- */
+dialog.f-ficha{border:0;border-radius:18px;padding:0;max-width:580px;width:calc(100% - 28px);max-height:calc(100% - 28px);background:var(--f-paper);color:var(--f-ink);box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:var(--f-sans)}
+dialog.f-ficha[open]{display:flex;flex-direction:column}
+dialog.f-ficha::backdrop{background:rgba(20,16,12,.55)}
+.ff-head{padding:20px 22px 14px;border-bottom:1px solid var(--f-line);position:relative;flex:none}
+.ff-head::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--c)}
+.ff-kicker{color:var(--c);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.ff-kicker svg{width:18px;height:18px}
+.ff-head h2{font-family:var(--f-serif);font-weight:600;margin:4px 0 6px;font-size:26px;line-height:1.15}
+.ff-info{display:flex;flex-wrap:wrap;gap:6px;color:var(--f-muted);font-size:14px;align-items:center}
+.ff-pill{font-size:12px;border:1px solid var(--f-line);border-radius:999px;padding:1px 9px;color:var(--f-muted)}
+.ff-pill.on{border-color:var(--c);color:var(--c);font-weight:600}
+.ff-body{padding:16px 22px 8px;overflow:auto;flex:1 1 auto}
+.ff-body p{margin:0 0 12px}
+.ff-body ol,.ff-body ul{padding-left:22px;margin:0 0 14px}
+.ff-body li{margin-bottom:6px}
+.ff-nota{border-left:3px solid var(--c);padding:6px 10px;background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:0 8px 8px 0;margin-bottom:10px;font-size:15px}
+.ff-nota b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.ff-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:12px 22px 18px;flex:none}
+.ff-foot button{margin:0}
+/*FAMILIA-CSS-FIM*/
+/*NOTICIAS-CSS-INICIO*/
+/* =====================================================================
+   NOTÍCIAS (comum aos cinco apps). Arquivo-mestre: familia/noticias.css,
+   copiado por familia/aplicar.py entre as marcas NOTICIAS-CSS.
+   Usa as variáveis --f-bg --f-paper --f-ink --f-muted --f-line --f-acento.
+   ===================================================================== */
+.f-noti-tem .f-noti-ponto{overflow:visible}
+.f-noti-tem .f-noti-ponto:not(.f-cfg):not(.cfg-btn){position:relative}
+.f-noti-tem .f-noti-ponto::after{content:"";position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;background:var(--f-noti,#c8432b);box-shadow:0 0 0 2px var(--f-paper);pointer-events:none}
+.fni-ponto{display:none;width:10px;height:10px;border-radius:50%;background:var(--f-noti,#c8432b);vertical-align:middle;margin:0 6px;flex:none}
+.f-noti-tem .fni-ponto{display:inline-block}
+
+#f-noti-aviso{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;display:flex;align-items:stretch;width:min(440px,calc(100% - 24px));background:var(--f-paper);color:var(--f-ink);border:1px solid var(--f-line);border-left:5px solid var(--f-acento);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-family:var(--f-sans,system-ui,sans-serif);animation:fnaEntra .35s ease-out}
+#f-noti-aviso button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;margin:0;-webkit-text-fill-color:currentColor}
+#f-noti-aviso .fna-ver{flex:1;text-align:left;padding:10px 12px;min-width:0}
+#f-noti-aviso .fna-ver b{display:block;font-weight:600}
+#f-noti-aviso .fna-ver small{display:block;color:var(--f-muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#f-noti-aviso .fna-x{padding:0 14px;font-size:22px;color:var(--f-muted)}
+@keyframes fnaEntra{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){#f-noti-aviso{animation:none}}
+
+dialog.f-noti{border:0;border-radius:18px;padding:0;max-width:560px;width:calc(100% - 28px);max-height:calc(100% - 28px);background:var(--f-paper);color:var(--f-ink);box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:var(--f-sans,system-ui,sans-serif)}
+dialog.f-noti[open]{display:flex;flex-direction:column}
+dialog.f-noti::backdrop{background:rgba(20,16,12,.55)}
+.fn-head{padding:20px 22px 12px;border-bottom:1px solid var(--f-line);position:relative;flex:none}
+.fn-head::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--f-acento);border-radius:18px 18px 0 0}
+.fn-kicker{color:var(--f-acento);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.fn-head h2{font-family:var(--f-serif,Georgia,serif);font-weight:600;margin:4px 0 2px;font-size:26px;line-height:1.15;color:var(--f-ink)}
+.fn-head p{margin:0;color:var(--f-muted);font-size:14px}
+.fn-body{padding:6px 22px 6px;overflow:auto;flex:1 1 auto}
+.fn-item{padding:14px 0;border-bottom:1px solid var(--f-line)}
+.fn-item:last-child{border-bottom:0}
+.fn-data{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--f-muted);font-weight:600}
+.fn-novo{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--f-noti,#c8432b);color:#fff;font-size:11px;letter-spacing:.04em;vertical-align:1px}
+.fn-item h3{font-family:var(--f-serif,Georgia,serif);font-weight:600;font-size:19px;line-height:1.2;margin:4px 0 6px;color:var(--f-ink)}
+.fn-item ul{margin:0;padding-left:20px}
+.fn-item li{margin:0 0 5px;line-height:1.4}
+.fn-foot{display:flex;justify-content:flex-end;padding:12px 22px 18px;flex:none;border-top:1px solid var(--f-line)}
+.fn-foot button{font:inherit;font-weight:600;padding:9px 20px;border-radius:999px;border:1px solid var(--f-line);background:var(--f-bg);color:var(--f-ink);cursor:pointer;margin:0;-webkit-text-fill-color:currentColor}
+/*NOTICIAS-CSS-FIM*/
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="tela" role="dialog" aria-modal="true"></div>
+<div id="imp"></div>
+<script>
+/*FAMILIA-JS-INICIO*/
+/* =====================================================================
+   FAMÍLIA DOS APPS: funções comuns (cartas e ficha).
+   Arquivo-mestre: Projetos Claude/familia/familia.js, copiado para cada
+   app por familia/aplicar.py entre as marcas FAMILIA-JS.
+   ===================================================================== */
+const fEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fSvg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d||""}</svg>`;
+const fDots = (n, de=3) => n ? "●".repeat(Math.min(n,de)) + "○".repeat(Math.max(0,de-n)) : "";
+
+/* Uma carta. o = {c:cor, icone:svg, naipe, num, titulo, sub, meta, passo, nivel, de, feita, fechada, destaque, acao:"código onclick", rotulo} */
+function fCarta(o){
+  const cls = "f-carta" + (o.feita?" feita":"") + (o.fechada?" fechada":"") + (o.destaque?" destaque":"");
+  const tag = o.fechada ? "div" : "button";
+  const acao = (!o.fechada && o.acao) ? ` onclick="${fEsc(o.acao)}"` : "";
+  const aria = ` aria-label="${fEsc((o.naipe?o.naipe+": ":"")+o.titulo+(o.feita?" (feita)":"")+(o.fechada?" (fechada)":""))}"`;
+  const carta = `<${tag} class="${cls}" style="--c:${o.c}"${tag==="button"?' type="button"':""}${acao}${aria}>
+    <span class="fc-canto">${fSvg(o.icone)}<span>${fEsc(o.naipe||"")}${o.num!=null?" "+fEsc(o.num):""}</span></span>
+    <span class="fc-emb">${o.fechada?fSvg('<rect x="6" y="11" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 11V8a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/>'):fSvg(o.icone)}</span>
+    <h3>${fEsc(o.titulo)}</h3>
+    ${o.sub?`<span class="fc-sub">${fEsc(o.sub)}</span>`:""}
+    ${o.meta?`<span class="fc-meta">${fEsc(o.meta)}</span>`:""}
+    ${o.passo?`<span class="fc-passo">${fEsc(o.passo)}</span>`:""}
+    ${o.nivel?`<span class="fc-dots">${fDots(o.nivel,o.de||3)}</span>`:""}
+  </${tag}>`;
+  return o.rotulo!=null ? `<div class="f-slot"><small>${fEsc(o.rotulo)}</small>${carta}</div>` : carta;
+}
+
+/* A ficha. o = {c, icone, kicker, titulo, info:[texto ou {t, on}], corpo:html, botoes:html} */
+function fFicha(o){
+  let d = document.getElementById("f-ficha");
+  if(!d){
+    d = document.createElement("dialog"); d.id = "f-ficha"; d.className = "f-ficha";
+    d.addEventListener("click", e => { if(e.target === d) d.close(); });
+    document.body.appendChild(d);
+  }
+  d.style.setProperty("--c", o.c);
+  d.setAttribute("aria-label", o.titulo);
+  d.innerHTML = `<div class="ff-head"><div class="ff-kicker">${fSvg(o.icone)}<span>${fEsc(o.kicker||"")}</span></div>
+    <h2>${fEsc(o.titulo)}</h2>
+    ${o.info&&o.info.length?`<div class="ff-info">${o.info.map(x=>typeof x==="string"?`<span>${fEsc(x)}</span>`:`<span class="ff-pill${x.on?" on":""}">${fEsc(x.t)}</span>`).join("")}</div>`:""}</div>
+    <div class="ff-body">${o.corpo||""}</div>
+    <div class="ff-foot">${o.botoes||""}<button type="button" class="${o.classeFechar||""}" onclick="fFechar()">Fechar</button></div>`;
+  if(!d.open) d.showModal();
+  d.querySelector(".ff-body").scrollTop = 0;
+}
+function fFechar(){ const d = document.getElementById("f-ficha"); if(d && d.open) d.close(); }
+/*FAMILIA-JS-FIM*/
+/*NOTICIAS-JS-INICIO*/
+/* =====================================================================
+   NOTÍCIAS: as novidades de cada atualização (comum aos cinco apps).
+   Arquivo-mestre: Projetos Claude/familia/noticias.js, copiado para cada
+   app por familia/aplicar.py entre as marcas NOTICIAS-JS.
+   Uso no app:
+     const NOTICIAS = [{id:"2026-12-01", titulo:"…", itens:["…","…"]}, …]  (mais recente primeiro;
+       id = data AAAA-MM-DD, com sufixo -b, -c se houver duas no mesmo dia)
+     fNotiIniciar({lista:NOTICIAS, chave:"app-noticias", app:"Nome", artigo:"na", jaUsava:true/false});
+   O botão ⚙ e o item "Notícias" dos ajustes levam a classe "f-noti-ponto"
+   (ganham um ponto no canto quando há novidade; <span class="fni-ponto"></span> é um ponto em linha) e chamam fNoticias(). Um elemento com a
+   classe "fni-sub" recebe o resumo ("1 novidade · 1 de dezembro de 2026").
+   ===================================================================== */
+let F_NOTI = null;
+const fNotiEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fNotiData = id => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(id||""); if(!m) return id||"";
+  return new Date(+m[1], +m[2]-1, +m[3]).toLocaleDateString("pt-BR", {day:"numeric", month:"long", year:"numeric"}); };
+
+function fNotiIniciar(o){
+  F_NOTI = o;
+  let visto = null;
+  try{ visto = localStorage.getItem(o.chave); }catch(e){}
+  if(visto == null){
+    /* primeira vez com Notícias: quem já usava o app vê a última novidade; quem chegou agora não vê nada marcado */
+    const ref = o.lista[o.jaUsava ? 1 : 0];
+    visto = ref ? ref.id : "";
+    fNotiGuardar(visto);
+  }
+  F_NOTI.visto = visto;
+  fNotiMarca();
+  if(fNotiNovas() > 0) setTimeout(fNotiAviso, 900);
+}
+function fNotiGuardar(id){ if(F_NOTI) F_NOTI.visto = id; try{ localStorage.setItem(F_NOTI.chave, id); }catch(e){} }
+function fNotiNovas(){
+  if(!F_NOTI) return 0;
+  const i = F_NOTI.lista.findIndex(n => n.id === F_NOTI.visto);
+  return i < 0 ? F_NOTI.lista.length : i;
+}
+function fNotiMarca(){
+  document.documentElement.classList.toggle("f-noti-tem", fNotiNovas() > 0);
+  document.querySelectorAll(".fni-sub").forEach(e => e.textContent = fNotiResumo());
+}
+function fNotiVisto(){
+  if(F_NOTI && F_NOTI.lista[0]) fNotiGuardar(F_NOTI.lista[0].id);
+  fNotiMarca();
+  const a = document.getElementById("f-noti-aviso"); if(a) a.remove();
+}
+/* texto curto para o item dos ajustes */
+function fNotiResumo(){
+  if(!F_NOTI || !F_NOTI.lista[0]) return "";
+  const n = fNotiNovas();
+  return (n ? (n === 1 ? "1 novidade · " : n + " novidades · ") : "Última: ") + fNotiData(F_NOTI.lista[0].id);
+}
+
+/* aviso discreto no pé da tela, uma vez, depois de uma atualização */
+function fNotiAviso(){
+  if(document.getElementById("f-noti-aviso") || fNotiNovas() === 0) return;
+  const d = document.createElement("div");
+  d.id = "f-noti-aviso"; d.setAttribute("role", "status");
+  d.innerHTML = `<button type="button" class="fna-ver"><b>Novidades ${fNotiEsc(F_NOTI.artigo||"no")} ${fNotiEsc(F_NOTI.app||"app")}</b><small>${fNotiEsc(F_NOTI.lista[0].titulo)} ›</small></button>
+    <button type="button" class="fna-x" aria-label="Dispensar">×</button>`;
+  d.querySelector(".fna-ver").onclick = fNoticias;
+  d.querySelector(".fna-x").onclick = fNotiVisto;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 15000);
+}
+
+/* a lista completa */
+function fNoticias(){
+  if(!F_NOTI) return;
+  const novas = fNotiNovas();
+  let d = document.getElementById("f-noti");
+  if(!d){
+    d = document.createElement("dialog"); d.id = "f-noti"; d.className = "f-noti";
+    d.addEventListener("click", e => { if(e.target === d) d.close(); });
+    document.body.appendChild(d);
+  }
+  d.setAttribute("aria-label", "Notícias");
+  d.innerHTML = `<div class="fn-head"><div class="fn-kicker">${fNotiEsc(F_NOTI.app||"")}</div><h2>Notícias</h2>
+      <p>O que mudou em cada atualização.</p></div>
+    <div class="fn-body">${F_NOTI.lista.map((n, i) => `<section class="fn-item${i < novas ? " nova" : ""}">
+        <div class="fn-data">${fNotiEsc(fNotiData(n.id))}${i < novas ? ' <span class="fn-novo">novo</span>' : ""}</div>
+        <h3>${fNotiEsc(n.titulo)}</h3>
+        ${n.itens && n.itens.length ? `<ul>${n.itens.map(t => `<li>${fNotiEsc(t)}</li>`).join("")}</ul>` : ""}
+      </section>`).join("")}</div>
+    <div class="fn-foot"><button type="button" onclick="document.getElementById('f-noti').close()">Fechar</button></div>`;
+  if(!d.open) d.showModal();
+  d.querySelector(".fn-body").scrollTop = 0;
+  fNotiVisto();
+  if(typeof F_NOTI.depois === "function") F_NOTI.depois();
+}
+/*NOTICIAS-JS-FIM*/
+
+const NOTICIAS = [
+  {id:"2026-12-02", titulo:"O Jardim abriu", itens:[
+    "A Sombra: sessões curtas para a perda, o medo da morte, a doença, e para consolar alguém. Com a Ajuda sempre à mão.",
+    "Passagens: Despedida e Boas-vindas, prontas para usar ou para montar do seu jeito, com folha de leituras para imprimir.",
+    "A Mesa do dia 20: o encontro dos amigos, com convite pronto e vinte perguntas para a conversa.",
+    "O Caderno guarda quem você lembra, os combinados e as leituras."]}
+];
+
+/*DADOS-INICIO*/
+const CANTEIROS = [{"id": "sombra", "nome": "Sombra", "sub": "consolo", "aberto": true, "txt": "Para a perda, o medo e a doença. E para consolar alguém."}, {"id": "passagens", "nome": "Passagens", "sub": "ritos da vida", "aberto": true, "txt": "Ritos para receber quem chega e se despedir de quem vai."}, {"id": "mesa", "nome": "Mesa", "sub": "amizade", "aberto": true, "txt": "O encontro do dia 20, como no Jardim de Epicuro."}, {"id": "estacoes", "nome": "Estações", "sub": "calendário", "aberto": false, "txt": "As festas do ano e as datas do grupo."}, {"id": "pomar", "nome": "Pomar", "sub": "memória", "aberto": false, "txt": "Os que se foram, lembrados com tempo."}, {"id": "horta", "nome": "Horta", "sub": "cuidado mútuo", "aberto": false, "txt": "Quem cuida de quê, no grupo e no bairro."}, {"id": "fonte", "nome": "Fonte", "sub": "sentido e ética", "aberto": false, "txt": "Perguntas grandes, dilemas, reconciliação."}, {"id": "jardineiro", "nome": "Jardineiro", "sub": "quem conduz", "aberto": false, "txt": "Aprender a conduzir um rito e a cuidar dos outros."}];
+const PORTA = [{"id": "PJ1", "nome": "O Jardim", "passos": [{"t": "A epígrafe do Jardim.", "le": "montaigne-1-20-couves"}, "O Jardim é um lugar para viver em comum: perdas, chegadas, encontros. Não pede crença a ninguém e não é contra ninguém. Três canteiros já estão abertos: Sombra, Passagens e Mesa. Os outros vêm depois.", {"t": "Como você chega ao Jardim?", "escolha": ["sozinho", "com a família", "com amigos", "vou conduzir alguma coisa"], "chave": "chegada"}], "ato": null, "texto": null}, {"id": "PJ2", "nome": "Quem é o seu jardim", "passos": [{"t": "Escreva os nomes das pessoas com quem você divide a vida: família, amigos, vizinhos. Só nomes, e só neste aparelho. Marque com uma estrela de 3 a 8 que você gostaria de ver mais.", "campo": "jardim"}, {"t": "Escolha um nome e escreva o que você sabe que essa pessoa está vivendo agora.", "campo": "linha"}], "ato": "Mandar uma mensagem a essa pessoa hoje, sem motivo.", "texto": "epicuro-max-27"}, {"id": "PJ3", "nome": "Os que se foram", "pesado": true, "passos": ["Pense nas pessoas que você perdeu e de quem gostaria de se lembrar: avós, amigos, um professor. Um bicho de estimação também vale.", {"t": "Para uma delas, faça a ficha: nome, datas se souber, uma frase.", "campo": "lembrado"}, {"t": "Um minuto de silêncio. Cada um faz dele o que quiser: lembrar, agradecer, rezar, só ficar.", "silencio": 1}], "ato": null, "texto": "seneca-63-4"}, {"id": "PJ4", "nome": "A Sombra, antes de precisar", "passos": ["A Sombra fica logo abaixo das abas, em duas portas: \"Perdi alguém\" e \"Está pesado\". Ela abre sempre, sem Porta e sem bloqueio.", "Uma das sessões é \"Como consolar alguém\": o que dizer, o que nunca dizer e uma oferta concreta, com dia.", "A Ajuda fica no rodapé de cada sessão da Sombra e nos Ajustes (⚙)."], "ato": "Pensar em alguém que perdeu uma pessoa este ano e decidir uma coisa concreta que você pode fazer por ela.", "texto": "epicuro-sv-66"}, {"id": "PJ5", "nome": "A primeira Mesa", "passos": ["A Mesa é um encontro de amigos todo mês, no dia 20 ou no dia mais perto que der, como no Jardim de Epicuro.", {"t": "Marque a primeira: data, hora, lugar e quem vem. O convite sai pronto para você copiar e mandar.", "campo": "mesa"}], "ato": null, "texto": "epicuro-testamento-20"}];
+const PORTA_ACABA_COM = 4;
+const FERIR = "Está pensando em se ferir?";
+const SOMBRA = [{"id": "S1", "grupo": "perdi", "quando": "Hoje ou ontem", "nome": "Perdi alguém hoje", "min": 5, "ferir": false, "intro": "Para as primeiras horas. Nada de filosofia aqui: só chão.", "passos": ["Você não precisa resolver nada agora. Sente-se. Beba um copo d'água.", "Quem está com você? Se ninguém: ligue para uma pessoa e diga só \"aconteceu uma coisa, pode vir?\" ou \"pode ficar no telefone comigo?\".", {"t": "O que é mesmo de hoje? No máximo três coisas. O resto pode esperar ou ser feito por outra pessoa. Ao lado de cada uma, quem pode fazer por você.", "campo": "lista3"}, "Coma alguma coisa, mesmo pouco."], "ato": "Pedir a uma pessoa que cuide de uma das três coisas.", "texto": null, "fim": "Quando quiser, a Sombra tem outras sessões para os próximos dias."}, {"id": "S2", "grupo": "perdi", "quando": "Nos últimos dias ou semanas", "nome": "Os primeiros dias", "min": 10, "ferir": true, "passos": [{"t": "Chorar é permitido, e também não chorar.", "le": "seneca-63-1"}, {"t": "Três cuidados do corpo. Marque o que você fez hoje. O que faltou vale como cuidado para amanhã.", "marcar": ["comi", "dormi", "saí de casa, nem que fosse até a porta"]}, {"t": "Aceite uma ajuda concreta. Uma pessoa que ofereceu ajuda e um pedido preciso: \"pode trazer o jantar amanhã?\", \"pode buscar as crianças na quinta?\".", "campo": "linha"}, {"t": "Escreva uma frase sobre a pessoa que morreu. Ela vai para a ficha dela no Caderno.", "campo": "lembrado"}], "ato": "Fazer o pedido que você escreveu.", "texto": "epicuro-sv-34"}, {"id": "S3", "grupo": "perdi", "quando": "Faz tempo, mas voltou", "nome": "A saudade voltou", "min": 10, "ferir": true, "intro": "Semanas, meses ou anos depois: um aniversário, uma música, um cheiro.", "passos": [{"t": "O que trouxe a saudade hoje? Uma linha.", "campo": "linha"}, {"t": "Leia devagar.", "le": "seneca-63-4"}, {"t": "Uma lembrança boa: uma cena com a pessoa, com lugar, hora e o que ela disse ou fez. Vai para a ficha dela.", "campo": "lembrado"}, {"t": "Gratidão pelo que se perdeu. Complete: \"Ainda bem que eu tive…\"", "campo": "linha", "le": "epicuro-sv-55"}], "ato": "Escolha um: contar essa lembrança a alguém que também conheceu a pessoa, ou fazer hoje uma coisa que ela fazia (um prato, um passeio, uma música).", "atoTarde": {"texto": "seneca-63-11", "ato": "Ou, já que passou um bom tempo: mandar uma mensagem a alguém vivo de quem você gosta.", "dias": 90}, "texto": null}, {"id": "S4", "grupo": "pesado", "nome": "Medo da morte", "min": 10, "ferir": false, "passos": [{"t": "O que exatamente dá medo? Marque.", "marcar": ["a dor", "deixar os outros", "não ter feito o que queria", "o nada", "não sei"], "chave": "medos"}, {"t": "Leia uma das três.", "escolheLer": ["epicuro-max-2", "lucrecio-3-830", "epicuro-meneceu-124"]}, {"t": "Para cada medo, uma resposta curta.", "respostas": {"a dor": "A dor é dos vivos, e ela tem cuidado: remédio, cuidados paliativos, companhia.", "deixar os outros": "O que você quer deixar arrumado para eles? Uma linha basta.", "não ter feito o que queria": "O que dá para começar esta semana?", "o nada": "Epicuro: onde a morte está, você não está. Quando ela chega, você já não está.", "não sei": "Não saber também é uma resposta. Fique com a pergunta, sem pressa."}}, {"t": "Leia devagar.", "le": "montaigne-1-20-couves"}], "ato": "Fazer hoje uma coisa viva e pequena: plantar, cozinhar, consertar, telefonar.", "voltar": {"dias": 7, "txt": "Voltar a esta sessão daqui a 7 dias? (\"Acostuma-te\", dizia Epicuro.)"}, "texto": null}, {"id": "S5", "grupo": "pesado", "nome": "Doença, minha ou de alguém", "min": 10, "ferir": false, "passos": [{"t": "De quem é a doença?", "escolha": ["minha", "de alguém que eu amo"], "chave": "quem"}, {"t": "Leia devagar.", "le": "epicuro-idomeneu"}, {"t": "Se é sua: o que ainda dá alegria, mesmo pequena? Se é de alguém: quando foi a última conversa boa com essa pessoa, que não fosse sobre a doença?", "campo": "linha"}, {"t": "Uma conversa para esta semana: com quem, sobre o quê (não sobre exames).", "campo": "linha"}, {"t": "Há alguém ou alguma coisa a deixar em ordem? Uma linha.", "campo": "linha"}], "ato": "Marcar a conversa.", "texto": "hume-my-own-life", "leve": "smith-hume-caronte"}, {"id": "S6", "grupo": "pesado", "nome": "Outra perda", "min": 10, "ferir": true, "intro": "Separação, demissão, mudança, amizade desfeita, um sonho que acabou.", "passos": [{"t": "O que se perdeu, numa linha.", "campo": "linha"}, {"t": "Leia devagar.", "le": "epicuro-sv-55"}, {"t": "O que foi bom? E o que não volta? Uma ou duas linhas para cada.", "campo": "duas", "rotulos": ["O que foi bom", "O que não volta"]}, {"t": "O que continua seu, apesar da perda? Pessoas, ofício, corpo, lugar.", "campo": "linha"}], "ato": "Encontrar ou ligar para alguém do que continua.", "ponte": "Se o peso está no corpo: a Coxia (Lamento). Se a perda é no trabalho: a Oficina (Plantão).", "texto": null}, {"id": "S7", "grupo": "pesado", "nome": "Como consolar alguém", "min": 10, "ferir": false, "intro": "Para quem vai visitar, ligar ou escrever a alguém de luto.", "passos": [{"t": "Quem é a pessoa e o que ela perdeu?", "campo": "linha"}, {"t": "Sofrer junto, não lamentando, mas cuidando.", "le": "epicuro-sv-66"}, {"t": "O que dizer. Escolha uma, ou faça a sua.", "lista": ["\"Sinto muito.\"", "\"Eu gostava muito dele\" (ou dela).", "\"Estou pensando em você.\"", "\"Lembro de quando ela…\" (uma lembrança real)."]}, {"t": "O que não dizer.", "lista": ["\"Ele está num lugar melhor.\"", "\"Tudo acontece por um motivo.\"", "\"Eu sei como você se sente.\"", "\"Pelo menos…\"", "\"Seja forte.\""], "nota": "Ninguém deve ser cobrado a mostrar a dor, nem a escondê-la."}, {"t": "Uma oferta concreta, com dia: \"Levo o jantar na quinta?\" em vez de \"qualquer coisa, me chama\".", "campo": "combinado"}, "Depois, escute mais do que fale. Se a pessoa quiser falar da morte, deixe. Se quiser falar de outra coisa, também."], "ato": "Fazer a visita, a ligação ou a mensagem, com a oferta concreta.", "texto": "seneca-63-1"}, {"id": "S8", "grupo": "pesado", "nome": "Perdi um filho", "min": 2, "ferir": true, "curta": true, "passos": ["Não há nada aqui que torne isso pequeno. A Sombra fica aberta para quando você quiser."], "caminho": ["S1", "S2"], "ato": null, "texto": null}];
+const RITOS = [{"id": "PS-DESP", "nome": "Despedida", "aberto": true, "resumo": "Para um velório, uma cremação, um enterro ou um encontro de memória dias depois, com ou sem o corpo.", "condutor": "Uma pessoa da família ou um amigo. Não precisa ser ninguém oficial.", "rotuloN": "Nome de quem morreu", "preparo": ["Fale com quem é mais próximo: há pedidos de quem morreu? Há gente religiosa na família que quer uma oração? Se sim, ela cabe no silêncio livre ou como peça própria, dita por quem quiser.", "Combine quem fala no Lembrar (no máximo três falas longas).", "Escolha as leituras e quem lê.", "Imprima a folha das leituras.", "Combine o gesto e o material: flores, terra, uma muda, papéis."], "tempos": [{"id": "chegar", "nome": "Chegar", "pecas": [{"id": "desp-abertura", "nome": "Abertura", "min": 2, "mec": "fala", "fala": "Estamos aqui para nos despedir de {N}. Cada um veio com a sua dor e com a sua maneira de entender a morte. Aqui cabem todas. Vamos lembrar quem {N} foi, ler alguma coisa, fazer um gesto juntos e, no fim, comer juntos."}, {"id": "desp-abertura-bicho", "nome": "Abertura curta (bicho de estimação)", "min": 1, "mec": "fala", "so": "bicho", "fala": "Estamos aqui para nos despedir de {N}, que viveu com a gente. Vamos lembrar um pouco e fazer um gesto juntos."}, {"id": "desp-musica", "nome": "Música", "min": 4, "mec": "pausa", "fala": "Uma música de que {N} gostava.", "obs": "Escolhida pela família. O app só reserva o tempo."}, {"id": "silencio-chegar", "nome": "Silêncio livre", "min": 1, "mec": "silencio", "fala": "Um minuto de silêncio. Cada um faz dele o que quiser: lembrar, agradecer, rezar, só ficar."}]}, {"id": "lembrar", "nome": "Lembrar", "pecas": [{"id": "desp-elogio", "nome": "Elogio", "min": 6, "mec": "fala", "fala": "Agora, uma pessoa vai falar sobre {N}.", "obs": "Para quem nunca escreveu um elogio: de onde veio · o que fazia com as mãos e com o tempo · o que amava · uma história que faz rir · o que fica em nós. Com verdade e afeto, sem exagero.", "modelo": "smith-hume-sabio"}, {"id": "desp-roda", "nome": "Roda de lembranças", "min": 8, "mec": "roda", "fala": "Quem quiser, complete: \"Eu me lembro de {N} quando…\""}, {"id": "desp-objetos", "nome": "Os objetos", "min": 6, "mec": "pausa", "fala": "Numa mesa, fotos e coisas de {N}. Quem quiser pega uma e diz por que ela é de {N}."}]}, {"id": "ler", "nome": "Ler", "pecas": [{"id": "caeiro-primavera", "nome": "Caeiro, \"Quando vier a primavera\"", "min": 2, "mec": "leitura", "texto": "caeiro-primavera"}, {"id": "machado-carolina", "nome": "Machado de Assis, \"A Carolina\"", "min": 2, "mec": "leitura", "texto": "machado-carolina", "obs": "Para quem perdeu o companheiro ou a companheira."}, {"id": "epicuro-idomeneu", "nome": "Epicuro, a última carta", "min": 2, "mec": "leitura", "texto": "epicuro-idomeneu"}, {"id": "seneca-63-4", "nome": "Sêneca, a fruta áspera", "min": 2, "mec": "leitura", "texto": "seneca-63-4"}, {"id": "seneca-63-7", "nome": "Sêneca, \"tirou, mas deu\"", "min": 1, "mec": "leitura", "texto": "seneca-63-7"}, {"id": "lucrecio-lamento", "nome": "Lucrécio, o lamento", "min": 2, "mec": "leitura", "texto": "lucrecio-3-894", "corte": {"traducao": "todos os prêmios da vida.\"", "original": "tot praemia vitae.'"}, "obs": "Só o lamento. A resposta de Lucrécio fica de fora."}, {"id": "montaigne-lugar", "nome": "Montaigne, \"abri lugar\"", "min": 1, "mec": "leitura", "texto": "montaigne-1-20-lugar", "obs": "Para quem morreu velho."}]}, {"id": "gesto", "nome": "Gesto", "pecas": [{"id": "desp-flores", "nome": "Flores", "min": 5, "mec": "gesto", "fala": "Cada um, quando quiser, põe uma flor para {N}."}, {"id": "desp-terra", "nome": "Terra", "min": 5, "mec": "gesto", "fala": "Cada um, quando quiser, joga um punhado de terra."}, {"id": "desp-muda", "nome": "Muda", "min": 8, "mec": "gesto", "fala": "Vamos plantar uma muda em nome de {N}.", "obs": "Pode ser agora ou depois."}, {"id": "desp-papeis", "nome": "Papéis", "min": 6, "mec": "gesto", "fala": "Cada um escreve uma palavra ou uma frase para {N}. Os papéis ficam com a família, numa caixa."}, {"id": "silencio-gesto", "nome": "Silêncio livre", "min": 1, "mec": "silencio", "fala": "Um minuto de silêncio. Cada um faz dele o que quiser: lembrar, agradecer, rezar, só ficar."}]}, {"id": "compromisso", "nome": "Compromisso", "pecas": [{"id": "desp-continuar", "nome": "O que levamos", "min": 4, "mec": "roda", "fala": "Quem quiser, complete: \"De {N}, eu vou continuar…\" Um hábito, um prato, uma frase, um cuidado."}, {"id": "desp-combinados", "nome": "Cuidar de quem fica", "min": 3, "mec": "combinados", "fala": "Quem mais vai sentir a falta de {N} vai precisar de nós nas próximas semanas. Quem leva comida, quem visita, quem ajuda com os papéis?", "le": "epicuro-idomeneu"}]}, {"id": "mesa", "nome": "Mesa", "pecas": [{"id": "desp-mesa", "nome": "Comer juntos", "min": 0, "mec": "fala", "fala": "Obrigado por virem. Agora vamos comer juntos.", "obs": "Pergunta para a mesa, se couber: \"Qual foi a última conversa boa que você teve com {N}?\""}]}], "pronto": ["desp-abertura", "silencio-chegar", "desp-elogio", "desp-roda", "caeiro-primavera", "desp-flores", "silencio-gesto", "desp-continuar", "desp-combinados", "desp-mesa"], "variacoes": [{"id": "bicho", "nome": "É um bicho de estimação", "pronto": ["desp-abertura-bicho", "desp-roda", "desp-terra", "silencio-gesto", "desp-mesa"]}], "cuidados": ["Morte de criança, morte violenta ou suicídio: encurte o rito. Não use o lamento de Lucrécio nem \"abri lugar\". Nada de \"pelo menos\".", "No suicídio: não fale do modo da morte, não diga que foi escolha nem que agora há paz. Tenha a Ajuda à mão para a família.", "Família dividida sobre religião: a oração cabe no silêncio livre ou como peça própria. O condutor não comenta.", "Quando houver padre, pastor ou outro ministro: o rito do Jardim pode vir antes ou depois, ou ficar só com Lembrar e Mesa."], "depois": "lembrado"}, {"id": "PS-BV", "nome": "Boas-vindas", "aberto": true, "resumo": "Para receber uma criança que nasceu ou chegou por adoção. Em casa, com família e amigos, a criança presente. Inclui o nome.", "condutor": "Alguém próximo dos pais, ou um dos pais.", "rotuloN": "Nome da criança", "acompanhantes": true, "preparo": ["Escolha os acompanhantes: de 1 a 3 adultos que vão acompanhar a criança (o equivalente laico de padrinhos).", "Escolha as leituras e quem lê.", "Combine o gesto e o material: cartões, envelopes, uma muda.", "Se for adoção: os pais decidem o que contar da história da criança. A família de origem é citada com respeito, nunca apagada."], "tempos": [{"id": "chegar", "nome": "Chegar", "pecas": [{"id": "bv-abertura", "nome": "Abertura", "min": 2, "mec": "fala", "fala": "Estamos aqui porque {N} chegou. Chegou ao mundo, chegou a esta casa, chegou a nós. Hoje a gente diz, mesmo que {N} ainda não entenda: seja bem-vinda, seja bem-vindo."}, {"id": "terencio-77", "nome": "Terêncio", "min": 1, "mec": "leitura", "texto": "terencio-77"}]}, {"id": "lembrar", "nome": "Lembrar", "pecas": [{"id": "bv-chegada", "nome": "A história da chegada", "min": 3, "mec": "fala", "fala": "Os pais contam como {N} chegou: a espera, o dia.", "obs": "Adoção: \"{N} tem uma história antes de nós, e ela é sua.\""}, {"id": "bv-nome", "nome": "O nome", "min": 2, "mec": "fala", "fala": "Por que o nome {N}? De quem ele vem?"}, {"id": "bv-ausentes", "nome": "Os ausentes", "min": 2, "mec": "roda", "fala": "Quem gostaria de estar aqui e já se foi? Quem quiser, diga o nome."}]}, {"id": "ler", "nome": "Ler", "pecas": [{"id": "whitman-child", "nome": "Whitman, \"Havia uma criança\"", "min": 2, "mec": "leitura", "texto": "whitman-child"}, {"id": "gibran-filhos", "nome": "Gibran, \"Sobre os filhos\"", "min": 2, "mec": "leitura", "texto": "gibran-filhos", "obs": "Para os pais."}]}, {"id": "gesto", "nome": "Gesto", "pecas": [{"id": "bv-mostrar", "nome": "O que eu vou te mostrar", "min": 8, "mec": "roda", "fala": "Cada um diz, ou escreve num cartão, uma coisa do mundo que quer mostrar a {N}: o mar, um livro, uma receita, como assobiar. Os cartões ficam numa caixa."}, {"id": "bv-cartas", "nome": "Carta para depois", "min": 10, "mec": "gesto", "fala": "Cada um escreve uma carta para {N} abrir aos 18 anos. Os envelopes ficam fechados, com os pais."}, {"id": "bv-muda", "nome": "Muda", "min": 8, "mec": "gesto", "fala": "Vamos plantar uma árvore para {N}."}, {"id": "bv-maos", "nome": "Mãos", "min": 3, "mec": "gesto", "fala": "Cada um segura a mão de {N} por um instante e diz o nome."}]}, {"id": "compromisso", "nome": "Compromisso", "pecas": [{"id": "bv-acompanhantes", "nome": "Os acompanhantes", "min": 3, "mec": "combinados", "fala": "Os acompanhantes de {N}, cada um, dizem uma promessa concreta. Não um sentimento: uma coisa que vão fazer.", "obs": "\"Vou te ensinar a nadar.\" \"Vou te levar ao museu todo ano.\" \"Vou estar aqui quando seus pais precisarem de uma noite de sono.\""}, {"id": "bv-pais", "nome": "Os pais", "min": 1, "mec": "fala", "fala": "Os pais, se quiserem, dizem uma frase.", "obs": "Sugestão, a partir de Gibran: \"Vamos te dar nosso amor, não nossos pensamentos.\""}, {"id": "bv-todos", "nome": "Todos", "min": 1, "mec": "fala", "fala": "Vocês vão ajudar a cuidar de {N}?", "obs": "Cada um responde como quiser. Sem fórmula em coro."}]}, {"id": "mesa", "nome": "Mesa", "pecas": [{"id": "bv-mesa", "nome": "Comer juntos", "min": 0, "mec": "fala", "fala": "Agora, bolo, comida e música."}]}], "pronto": ["bv-abertura", "terencio-77", "bv-chegada", "bv-nome", "whitman-child", "bv-mostrar", "bv-acompanhantes", "bv-mesa"], "variacoes": [], "cuidados": ["Adoção: a história da criança é dela. Os pais decidem o que contar; a família de origem é citada com respeito.", "A foto com todos, se a família quiser, fica com a família. O app não guarda foto."], "depois": "chegada"}, {"id": "PS-NOME", "nome": "Nome", "aberto": false}, {"id": "PS-MAIOR", "nome": "Maioridade", "aberto": false}, {"id": "PS-UNIAO", "nome": "União", "aberto": false}, {"id": "PS-CASA", "nome": "Casa nova", "aberto": false}, {"id": "PS-FORM", "nome": "Formatura ou ofício", "aberto": false}, {"id": "PS-SEP", "nome": "Separação", "aberto": false}, {"id": "PS-APOS", "nome": "Aposentadoria", "aberto": false}, {"id": "PS-LEMB", "nome": "Lembrança", "aberto": false}];
+const MESA = {"abertura": [{"t": "Quando todos se sentarem, leia.", "le": "epicuro-sv-52", "primeira": "epicuro-testamento-20", "primeiraObs": "Primeira Mesa: leia também o testamento de Epicuro e diga em duas frases por que o dia 20. Ele pediu aos amigos que se encontrassem todo mês nesse dia, para comer juntos e lembrar dos que se foram."}, {"t": "Os ausentes e os que se foram. Quem quiser diz o nome de alguém que não está aqui, vivo e longe ou morto, e por que se lembrou dele hoje."}, {"t": "Antes de comer: quem quiser diz uma coisa ou uma pessoa pela qual é grato hoje.", "le": "seneca-19-10"}, {"t": "A pergunta da noite.", "pergunta": true, "fim": "Pode guardar o celular. Quando for a hora, toque em Fechar a Mesa."}], "fecho": [{"t": "O que desta conversa vale lembrar? Cada um diz uma frase. Anote só o essencial.", "campo": "vale", "le": "epicuro-idomeneu"}, {"t": "Alguém precisa de alguma coisa?", "campo": "combinado", "le": "epicuro-sv-34"}, {"t": "A próxima Mesa: data, hora e lugar.", "proxima": true}]};
+const PERGUNTAS = [{"id": "PG-01", "texto": "Quem foi um amigo importante em algum momento da sua vida, e o que aconteceu com essa amizade?", "todas": false}, {"id": "PG-02", "texto": "O que você aprendeu com alguém mais velho que não estava em livro nenhum?", "todas": false}, {"id": "PG-03", "texto": "Qual foi uma ajuda pequena que você recebeu e nunca esqueceu?", "todas": true}, {"id": "PG-04", "texto": "Do que você tem saudade e não volta?", "todas": false}, {"id": "PG-05", "texto": "Se você soubesse que tem um ano, o que faria diferente neste mês?", "todas": false}, {"id": "PG-06", "texto": "Que coisa você faz com as mãos que te dá orgulho?", "todas": true}, {"id": "PG-07", "texto": "Quando foi a última vez que você mudou de ideia sobre algo importante?", "todas": false}, {"id": "PG-08", "texto": "O que você gostaria que dissessem de você numa despedida?", "todas": false}, {"id": "PG-09", "texto": "Que lugar te faz bem, e por quê?", "todas": true}, {"id": "PG-10", "texto": "De que coisa simples você precisa para estar contente?", "todas": true}, {"id": "PG-11", "texto": "Quem você admira e nunca disse?", "todas": false}, {"id": "PG-12", "texto": "Qual foi um erro que te ensinou mais do que um acerto?", "todas": false}, {"id": "PG-13", "texto": "O que você deve à sua cidade ou ao seu bairro?", "todas": false}, {"id": "PG-14", "texto": "Quando você sentiu que pertencia a um grupo?", "todas": false}, {"id": "PG-15", "texto": "Que medo você perdeu com a idade? E qual ganhou?", "todas": false}, {"id": "PG-16", "texto": "O que você quer ensinar a alguém mais novo?", "todas": true}, {"id": "PG-17", "texto": "Qual foi a conversa mais importante da sua vida?", "todas": false}, {"id": "PG-18", "texto": "O que é uma vida boa para você, em uma frase?", "todas": false}, {"id": "PG-19", "texto": "O que você faria se não tivesse medo do que vão pensar?", "todas": false}, {"id": "PG-20", "texto": "Que desculpa você daria a Caronte para ganhar mais um tempo?", "todas": false}];
+const TEXTOS = [{"id": "epicuro-testamento-20", "ref": "Epicuro, testamento, em Diógenes Laércio, Vidas X.18", "status": "✅", "lingua": "grego", "original": "ὥσπερ καὶ εἰς τὴν γινομένην σύνοδον ἑκάστου μηνὸς ταῖς εἰκάσι τῶν συμφιλοσοφούντων ἡμῖν εἰς τὴν ἡμῶν τε καὶ Μητροδώρου <μνήμην> κατατεταγμένην.", "traducao": "E também para o encontro que se faz todo mês, no dia vinte, dos que filosofam conosco, marcado em memória nossa e de Metrodoro.", "usos": ["mesa-abertura", "pomar"], "nota": ""}, {"id": "epicuro-idomeneu", "ref": "Epicuro, carta a Idomeneu, em Diógenes Laércio, Vidas X.22", "status": "✅", "lingua": "grego", "original": "Τὴν μακαρίαν ἄγοντες καὶ ἅμα τελευταίαν ἡμέραν τοῦ βίου ἐγράφομεν ὑμῖν ταυτί. στραγγουρικά τε παρηκολούθει καὶ δυσεντερικὰ πάθη ὑπερβολὴν οὐκ ἀπολείποντα τοῦ ἐν ἑαυτοῖς μεγέθους. ἀντιπαρετάττετο δὲ πᾶσι τούτοις τὸ κατὰ ψυχὴν χαῖρον ἐπὶ τῇ τῶν γεγονότων ἡμῖν διαλογισμῶν μνήμῃ. σὺ δ' ἀξίως τῆς ἐκ μειρακίου παραστάσεως πρὸς ἐμὲ καὶ φιλοσοφίαν ἐπιμελοῦ τῶν παίδων Μητροδώρου.", "traducao": "Neste dia feliz, que é também o último da minha vida, escrevo-vos isto. As dores da bexiga e do ventre me acompanham, e não poderiam ser maiores. Mas contra todas elas se põe a alegria da alma ao lembrar as conversas que tivemos. E tu, como pede o modo como desde moço estiveste ao meu lado e da filosofia, cuida dos filhos de Metrodoro.", "usos": ["despedida-leitura", "sombra-doenca", "mesa-fecho"], "nota": ""}, {"id": "epicuro-max-27", "ref": "Epicuro, Máximas principais XXVII", "status": "✅", "lingua": "grego", "original": "Ὧν ἡ σοφία παρασκευάζεται εἰς τὴν τοῦ ὅλου βίου μακαριότητα, πολὺ μέγιστόν ἐστιν ἡ τῆς φιλίας κτῆσις.", "traducao": "De tudo o que a sabedoria prepara para a felicidade da vida inteira, o maior, de longe, é ter amigos.", "usos": ["mesa-epigrafe"], "nota": ""}, {"id": "epicuro-max-2", "ref": "Epicuro, Máximas principais II", "status": "✅", "lingua": "grego", "original": "Ὁ θάνατος οὐδὲν πρὸς ἡμᾶς· τὸ γὰρ διαλυθὲν ἀναισθητεῖ· τὸ δ' ἀναισθητοῦν οὐδὲν πρὸς ἡμᾶς.", "traducao": "A morte não é nada para nós. O que se desfez não sente, e o que não sente não é nada para nós.", "usos": ["sombra-medo-da-morte"], "nota": ""}, {"id": "epicuro-meneceu-124", "ref": "Epicuro, Carta a Meneceu 124 (Diógenes Laércio X.124)", "status": "✅", "lingua": "grego", "original": "Συνέθιζε δὲ ἐν τῷ νομίζειν μηθὲν πρὸς ἡμᾶς εἶναι τὸν θάνατον· ἐπεὶ πᾶν ἀγαθὸν καὶ κακὸν ἐν αἰσθήσει· στέρησις δέ ἐστιν αἰσθήσεως ὁ θάνατος. ὅθεν γνῶσις ὀρθὴ τοῦ μηθὲν εἶναι πρὸς ἡμᾶς τὸν θάνατον ἀπολαυστὸν ποιεῖ τὸ τῆς ζωῆς θνητόν, οὐκ ἄπειρον προστιθεῖσα χρόνον ἀλλὰ τὸν τῆς ἀθανασίας ἀφελομένη πόθον.", "traducao": "Acostuma-te a pensar que a morte não é nada para nós, porque todo bem e todo mal estão no sentir, e a morte é o fim do sentir. Por isso, entender direito que a morte não é nada para nós torna saborosa a vida mortal: não porque lhe acrescente um tempo sem fim, mas porque tira o desejo de não morrer.", "usos": ["sombra-medo-da-morte"], "nota": ""}, {"id": "seneca-19-10", "ref": "Sêneca, Cartas a Lucílio 19.10 (citando Epicuro)", "status": "✅ (latim de Sêneca)", "lingua": "latim", "original": "[…] circumspiciendum est cum quibus edas et bibas quam quid edas et bibas; nam sine amico visceratio leonis ac lupi vita est.", "traducao": "Antes de ver o que vais comer e beber, vê com quem vais comer e beber. Comer carne sem um amigo é vida de leão e de lobo.", "usos": ["mesa-convite"], "nota": ""}, {"id": "seneca-63-1", "ref": "Sêneca, Cartas a Lucílio 63.1", "status": "✅", "lingua": "latim", "original": "Nec sicci sint oculi amisso amico nec fluant; lacrimandum est, non plorandum.", "traducao": "Quando se perde um amigo, que os olhos não fiquem secos, nem transbordem. É para chorar, não para se lamentar aos gritos.", "usos": ["sombra-perdi-alguem", "jardineiro-consolar"], "nota": ""}, {"id": "seneca-63-4", "ref": "Sêneca, Cartas a Lucílio 63.4–5", "status": "✅", "lingua": "latim", "original": "Id agamus ut iucunda nobis amissorum fiat recordatio. […] sed hic quoque morsus habet suam voluptatem. Nam, ut dicere solebat Attalus noster, 'sic amicorum defunctorum memoria iucunda est quomodo poma quaedam sunt suaviter aspera, quomodo in vino nimis veteri ipsa nos amaritudo delectat; cum vero intervenit spatium, omne quod angebat exstinguitur et pura ad nos voluptas venit'.", "traducao": "Façamos que a lembrança dos que perdemos se torne doce para nós. […] Também essa mordida tem o seu prazer. Como dizia o nosso Átalo: \"A memória dos amigos mortos é doce como certas frutas, gostosamente ásperas, como o vinho muito velho, cujo amargor nos agrada. Quando passa um tempo, apaga-se tudo o que apertava, e chega até nós um prazer limpo.\"", "usos": ["sombra-perdi-alguem", "despedida-leitura", "pomar"], "nota": ""}, {"id": "seneca-63-7", "ref": "Sêneca, Cartas a Lucílio 63.7", "status": "✅", "lingua": "latim", "original": "mihi amicorum defunctorum cogitatio dulcis ac blanda est; habui enim illos tamquam amissurus, amisi tamquam habeam. […] abstulit, sed dedit.", "traducao": "Para mim, pensar nos amigos mortos é doce e manso: tive-os como quem ia perdê-los, perdi-os como quem ainda os tem. […] Tirou, mas deu.", "usos": ["despedida-leitura", "lembranca"], "nota": ""}, {"id": "seneca-63-11", "ref": "Sêneca, Cartas a Lucílio 63.11", "status": "✅", "lingua": "latim", "original": "Quem amabas extulisti: quaere quem ames. Satius est amicum reparare quam flere.", "traducao": "Levaste à sepultura quem amavas: procura a quem amar. Melhor refazer um amigo do que chorá-lo.", "usos": ["lembranca", "sombra-mais-tarde"], "nota": "só depois das primeiras semanas de luto."}, {"id": "seneca-63-15", "ref": "Sêneca, Cartas a Lucílio 63.15", "status": "✅", "lingua": "latim", "original": "Itaque assidue cogitemus de nostra quam omnium quos diligimus mortalitate. […] hodie fieri potest quidquid umquam potest.", "traducao": "Pensemos sempre na nossa morte e na de todos os que amamos. […] Pode acontecer hoje tudo o que pode acontecer algum dia.", "usos": ["fonte", "mesa-pergunta"], "nota": ""}, {"id": "lucrecio-3-830", "ref": "Lucrécio, Da natureza das coisas III.830–831", "status": "✅", "lingua": "latim", "original": "Nil igitur mors est ad nos neque pertinet hilum,\nquandoquidem natura animi mortalis habetur.", "traducao": "A morte, então, não é nada para nós e não nos toca nem um fio, já que a alma é de natureza mortal.", "usos": ["sombra-medo-da-morte"], "nota": ""}, {"id": "lucrecio-3-894", "ref": "Lucrécio, Da natureza das coisas III.894–903", "status": "✅", "lingua": "latim", "original": "'Iam iam non domus accipiet te laeta neque uxor\noptima, nec dulces occurrent oscula nati\npraeripere et tacita pectus dulcedine tangent.\nnon poteris factis florentibus esse tuisque\npraesidium. misero misere' aiunt 'omnia ademit\nuna dies infesta tibi tot praemia vitae.'\nillud in his rebus non addunt 'nec tibi earum\niam desiderium rerum super insidet una.'", "traducao": "\"Já não te receberá a casa alegre, nem a tua mulher tão boa, nem os teus filhos queridos virão correndo roubar-te os beijos, tocando-te o peito com uma doçura calada. Já não poderás com teus feitos florescer e proteger os teus. Coitado\", dizem, \"um só dia inimigo te tirou, coitado, todos os prêmios da vida.\" Mas não acrescentam: \"e também já não te resta o desejo dessas coisas.\"", "usos": ["despedida-lamento (894–899); despedida-resposta (900–903", "opcional)"], "nota": ""}, {"id": "montaigne-1-20-couves", "ref": "Montaigne, Ensaios I.20 (\"Que filosofar é aprender a morrer\")", "status": "✅", "lingua": "francês", "original": "Je veux qu'on agisse, et qu'on allonge les offices de la vie tant qu'on peut, et que la mort me treuve plantant mes chous, mais nonchalant d'elle, et encore plus de mon jardin imparfait.", "traducao": "Quero que se aja, e que se prolonguem os trabalhos da vida tanto quanto se possa, e que a morte me encontre plantando minhas couves, sem me importar com ela, e menos ainda com o meu jardim imperfeito.", "usos": ["epigrafe-jardim"], "nota": ""}, {"id": "montaigne-1-20-liberdade", "ref": "Montaigne, Ensaios I.20", "status": "✅", "lingua": "francês", "original": "La premeditation de la mort est premeditation de la liberté. Qui a apris à mourir, il a desapris à servir.", "traducao": "Pensar na morte de antemão é pensar na liberdade de antemão. Quem aprendeu a morrer desaprendeu a servir.", "usos": ["fonte", "sombra-medo-da-morte"], "nota": ""}, {"id": "montaigne-1-20-lugar", "ref": "Montaigne, Ensaios I.20", "status": "✅", "lingua": "francês", "original": "Faites place aux autres, comme d'autres vous l'ont faite.", "traducao": "Abri lugar para os outros, como outros abriram para vós.", "usos": ["despedida-leitura", "aposentadoria"], "nota": ""}, {"id": "hume-my-own-life", "ref": "David Hume, Minha própria vida (1776)", "status": "✅", "lingua": "inglês", "original": "I possess the same ardour as ever in study, and the same gaiety in company. […] It is difficult to be more detached from life than I am at present. […] I cannot say there is no vanity in making this funeral oration of myself, but I hope it is not a misplaced one.", "traducao": "Tenho o mesmo ardor de sempre no estudo e a mesma alegria na companhia dos outros. […] É difícil estar mais desapegado da vida do que estou agora. […] Não posso dizer que não haja vaidade em fazer este elogio fúnebre de mim mesmo, mas espero que não esteja fora de lugar.", "usos": ["sombra-doenca", "jardineiro-necrologio"], "nota": ""}, {"id": "terencio-77", "ref": "Terêncio, O que se castiga a si mesmo, verso 77", "status": "✅", "lingua": "latim", "original": "homo sum: humani nil a me alienum puto.", "traducao": "Sou humano: nada do que é humano considero alheio a mim.", "usos": ["boas-vindas-frase", "lema-possivel"], "nota": ""}, {"id": "caeiro-primavera", "ref": "Alberto Caeiro (Fernando Pessoa), \"Quando vier a Primavera\", Poemas inconjuntos", "status": "✅ (ed. crítica Cabral Martins e Zenith, 2001, p. 109)", "lingua": "português", "original": "Quando vier a primavera,\nSe eu já estiver morto,\nAs flores florirão da mesma maneira\nE as árvores não serão menos verdes que na primavera passada.\nA realidade não precisa de mim.\n\nSinto uma alegria enorme\nAo pensar que a minha morte não tem importância nenhuma.\n\nSe soubesse que amanhã morria\nE a primavera era depois de amanhã,\nMorreria contente, porque ela era depois de amanhã.\nSe esse é o seu tempo, quando havia ela de vir senão no seu tempo?\nGosto que tudo seja real e que tudo esteja certo;\nE gosto porque assim seria, mesmo que eu não gostasse.\nPor isso, se morrer agora, morro contente,\nPorque tudo é real e tudo está certo.\n\nPodem rezar latim sobre o meu caixão, se quiserem.\nSe quiserem, podem dançar e cantar à roda dele.\nNão tenho preferências para quando já não puder ter preferências.\nO que for, quando for, é que será o que é.", "traducao": "", "usos": ["despedida-leitura-principal"], "nota": ""}, {"id": "whitman-child", "ref": "Walt Whitman, \"There was a child went forth every day\", Leaves of Grass (1855)", "status": "✅", "lingua": "inglês", "original": "There was a child went forth every day,\nAnd the first object he looked upon and received with wonder or pity or love or dread, that object he became,\nAnd that object became part of him for the day or a certain part of the day .... or for many years or stretching cycles of years.\nThe early lilacs became part of this child,\nAnd grass, and white and red morningglories, and white and red clover, and the song of the phœbe-bird, […]\nThese became part of that child who went forth every day, and who now goes and will always go forth every day,", "traducao": "Havia uma criança que saía todo dia,\ne a primeira coisa que ela olhava e recebia com espanto, pena, amor ou medo, nessa coisa ela se tornava,\ne a coisa se tornava parte dela por aquele dia, ou parte do dia, ou por muitos anos, ou por longos ciclos de anos.\nOs primeiros lilases se tornaram parte dessa criança,\ne a grama, e as campainhas brancas e vermelhas, e o trevo branco e vermelho, e o canto do passarinho, […]\nTudo isso se tornou parte da criança que saía todo dia, e que agora sai e sempre sairá todo dia.", "usos": ["boas-vindas-leitura-principal"], "nota": "na cerimônia, ler o começo e o fim; o meio descreve um pai duro."}, {"id": "gibran-filhos", "ref": "Khalil Gibran, O Profeta (1923), \"Sobre os filhos\"", "status": "✅", "lingua": "inglês", "original": "Your children are not your children.\nThey are the sons and daughters of Life's longing for itself.\nThey come through you but not from you,\nAnd though they are with you yet they belong not to you.\nYou may give them your love but not your thoughts,\nFor they have their own thoughts.\nYou may house their bodies but not their souls,\nFor their souls dwell in the house of tomorrow, which you cannot visit, not even in your dreams.\nYou may strive to be like them, but seek not to make them like you.\nFor life goes not backward nor tarries with yesterday.\nYou are the bows from which your children as living arrows are sent forth.", "traducao": "Seus filhos não são seus filhos.\nSão os filhos e as filhas da vida, que deseja a si mesma.\nVêm através de vocês, mas não de vocês,\ne, embora estejam com vocês, não pertencem a vocês.\nVocês podem dar a eles o seu amor, mas não os seus pensamentos,\nporque eles têm os próprios pensamentos.\nPodem abrigar o corpo deles, mas não a alma,\nporque a alma deles mora na casa do amanhã, que vocês não podem visitar, nem em sonho.\nPodem se esforçar para ser como eles, mas não tentem fazê-los como vocês.\nPorque a vida não anda para trás nem se demora no ontem.\nVocês são os arcos de onde seus filhos são lançados como flechas vivas.", "usos": ["boas-vindas-leitura", "nome"], "nota": "parar aqui; a estrofe seguinte fala do Arqueiro divino."}, {"id": "machado-carolina", "ref": "Machado de Assis, \"A Carolina\", Relíquias de Casa Velha (1906)", "status": "✅", "lingua": "português", "original": "Querida, ao pé do leito derradeiro\nEm que descansas dessa longa vida,\nAqui venho e virei, pobre querida,\nTrazer-te o coração do companheiro.\n\nPulsa-lhe aquele afeto verdadeiro\nQue, a despeito de toda a humana lida,\nFez a nossa existência apetecida\nE num recanto pôs um mundo inteiro.\n\nTrago-te flores, — restos arrancados\nDa terra que nos viu passar unidos\nE ora mortos nos deixa e separados.\n\nQue eu, se tenho nos olhos malferidos\nPensamentos de vida formulados,\nSão pensamentos idos e vividos.", "traducao": "", "usos": ["despedida-leitura", "lembranca"], "nota": ""}, {"id": "smith-hume-caronte", "ref": "Adam Smith, carta a William Strahan sobre a morte de Hume (1776)", "status": "✅", "lingua": "inglês", "original": "[…] when he was reading a few days before, Lucian's Dialogues of the Dead, among all the excuses which are alleged to Charon for not entering readily into his boat, he could not find one that fitted him; he had no house to finish, he had no daughter to provide for, he had no enemies upon whom he wished to revenge himself. […] \"Doctor,\" said he, \"as I believe you would not chuse to tell any thing but the truth, you had better tell him, that I am dying as fast as my enemies, if I have any, could wish, and as easily and cheerfully as my best friends could desire.\"", "traducao": "Poucos dias antes, lendo os Diálogos dos mortos de Luciano, entre todas as desculpas que se dão a Caronte para não entrar logo no barco, ele não achou nenhuma que lhe servisse: não tinha casa para terminar, nem filha para encaminhar, nem inimigos de quem quisesse se vingar. […] \"Doutor\", disse ele, \"como creio que o senhor não gostaria de dizer nada além da verdade, é melhor dizer a ele que estou morrendo tão depressa quanto meus inimigos, se é que os tenho, poderiam desejar, e tão fácil e alegremente quanto meus melhores amigos poderiam querer.\"", "usos": ["sombra-doenca", "despedida-leitura", "jardineiro-caronte"], "nota": ""}, {"id": "smith-hume-sabio", "ref": "Adam Smith, carta a William Strahan (1776), fecho", "status": "✅", "lingua": "inglês", "original": "Upon the whole, I have always considered him, both in his lifetime and since his death, as approaching as nearly to the idea of a perfectly wise and virtuous man, as perhaps the nature of human frailty will permit.", "traducao": "Em suma, sempre o considerei, em vida e depois da morte, tão perto da ideia de um homem perfeitamente sábio e virtuoso quanto talvez permita a natureza da fragilidade humana.", "usos": ["jardineiro-elogio-funebre"], "nota": ""}, {"id": "epicuro-sv-52", "ref": "Epicuro, Sentenças Vaticanas 52 (ed. von der Mühll, 1922)", "status": "✅", "lingua": "grego", "original": "Ἡ φιλία περιχορεύει τὴν οἰκουμένην κηρύττουσα δὴ πᾶσιν ἡμῖν ἐγείρεσθαι ἐπὶ τὸν μακαρισμόν.", "traducao": "A amizade dança em roda pela terra inteira, anunciando a todos nós: acordem para a felicidade.", "usos": ["mesa-abertura"], "nota": ""}, {"id": "epicuro-sv-66", "ref": "Epicuro, Sentenças Vaticanas 66", "status": "✅", "lingua": "grego", "original": "Συμπαθῶμεν τοῖς φίλοις οὐ θρηνοῦντες ἀλλὰ φροντίζοντες.", "traducao": "Soframos junto com os amigos, não lamentando, mas cuidando.", "usos": ["horta-lema", "jardineiro-consolar"], "nota": ""}, {"id": "epicuro-sv-55", "ref": "Epicuro, Sentenças Vaticanas 55", "status": "✅", "lingua": "grego", "original": "Θεραπευτέον τὰς συμφορὰς τῇ τῶν ἀπολλυμένων χάριτι καὶ τῷ γινώσκειν ὅτι οὐκ ἔστιν ἄπρακτον ποιῆσαι τὸ γεγονός.", "traducao": "As desgraças se tratam com a gratidão pelo que se perdeu e sabendo que não se pode desfazer o que aconteceu.", "usos": ["sombra-perdi-alguem", "pomar"], "nota": ""}, {"id": "epicuro-sv-34", "ref": "Epicuro, Sentenças Vaticanas 34", "status": "✅", "lingua": "grego", "original": "Οὐχ οὕτως χρείαν ἔχομεν τῆς χρείας παρὰ τῶν φίλων ὡς τῆς πίστεως τῆς περὶ τῆς χρείας.", "traducao": "Não precisamos tanto da ajuda dos amigos quanto da confiança de que eles vão ajudar.", "usos": ["horta-rede"], "nota": ""}, {"id": "epicuro-sv-23", "ref": "Epicuro, Sentenças Vaticanas 23", "status": "✅ (αἱρετή é correção de editor; o manuscrito tem ἀρετή)", "lingua": "grego", "original": "Πᾶσα φιλία δι' ἑαυτὴν αἱρετή· ἀρχὴν δὲ εἴληφεν ἀπὸ τῆς ὠφελείας.", "traducao": "Toda amizade vale por si mesma, mas começa com uma ajuda.", "usos": ["mesa-amigos-adultos"], "nota": ""}, {"id": "epicuro-sv-28", "ref": "Epicuro, Sentenças Vaticanas 28", "status": "✅", "lingua": "grego", "original": "Οὔτε τοὺς προχείρους εἰς φιλίαν οὔτε τοὺς ὀκνηροὺς δοκιμαστέον· δεῖ δὲ καὶ παρακινδυνεῦσαι χάριν φιλίας.", "traducao": "Não se devem aprovar nem os que correm depressa demais para a amizade nem os que hesitam. É preciso até correr algum risco pela amizade.", "usos": ["mesa-amigos-adultos"], "nota": "o XML repete \"χάριν, χάριν\"; aqui ficou uma vez só, como na leitura corrente."}, {"id": "epicuro-sv-39", "ref": "Epicuro, Sentenças Vaticanas 39", "status": "✅", "lingua": "grego", "original": "Οὔθ' ὁ τὴν χρείαν ἐπιζητῶν διὰ παντὸς φίλος οὔθ' ὁ μηδέποτε συνάπτων· ὃ μὲν γὰρ καπηλεύει τῇ χάριτι τὴν ἀμοιβήν, ὃ δὲ ἀποκόπτει τὴν περὶ τοῦ μέλλοντος εὐελπιστίαν.", "traducao": "Não é amigo quem só procura ajuda, nem quem nunca liga a ajuda à amizade. O primeiro faz do favor um comércio; o segundo corta a boa esperança no futuro.", "usos": ["mesa", "horta"], "nota": ""}, {"id": "seneca-63-2", "ref": "Sêneca, Cartas a Lucílio 63.2", "status": "✅", "lingua": "latim", "original": "per lacrimas argumenta desiderii quaerimus et dolorem non sequimur sed ostendimus; nemo tristis sibi est. O infelicem stultitiam! est aliqua et doloris ambitio.", "traducao": "Pelas lágrimas procuramos provas da saudade, e não seguimos a dor: mostramos a dor. Ninguém fica triste só para si. Que tolice infeliz! Também a dor tem a sua vaidade.", "usos": ["nota-do-condutor (S7)", "nunca para quem está de luto"], "nota": ""}];
+const AJUDA = [{"nome": "CVV — Centro de Valorização da Vida", "contato": "188", "tel": "188", "quando": "Se você pensa em se ferir, ou precisa conversar com alguém agora. Ligação gratuita, 24 horas, com sigilo. Também há chat em cvv.org.br.", "conferido": "2026-12-02"}, {"nome": "SAMU", "contato": "192", "tel": "192", "quando": "Urgência ou emergência de saúde: alguém desmaiou, não respira bem, se machucou gravemente.", "conferido": "2026-12-02"}, {"nome": "Unidade de saúde do seu bairro (UBS) ou CAPS", "contato": "", "tel": "", "quando": "Se o luto ou a tristeza não aliviam com o tempo, se há semanas você não consegue comer, dormir ou trabalhar. A unidade de saúde do bairro encaminha para o cuidado em saúde mental (CAPS) quando é preciso.", "conferido": "2026-12-02"}];
+/*DADOS-FIM*/
+
+/* ================================================================ estado */
+const KEY = "jardim-v1";
+const PADRAO = {iniciado:false, ajustes:{letra:"normal", tema:"auto", original:false, chegada:""},
+  porta:[], jardim:[], lembrados:[], ritos:[], mesas:[], perguntasUsadas:[], combinados:[], sombra:[], voltar:[], encontros:0, exportado:null};
+function carregar(){
+  try{
+    const o = JSON.parse(localStorage.getItem(KEY) || "null");
+    if(!o) return JSON.parse(JSON.stringify(PADRAO));
+    const s = Object.assign(JSON.parse(JSON.stringify(PADRAO)), o);
+    s.ajustes = Object.assign({}, PADRAO.ajustes, o.ajustes || {});
+    return s;
+  }catch(e){ return JSON.parse(JSON.stringify(PADRAO)); }
+}
+let S = carregar();
+function salvar(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const iso = d => { d = d || new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const hoje = () => iso();
+const daISO = s => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s||""); return m ? new Date(+m[1], +m[2]-1, +m[3]) : null; };
+const dataLonga = s => { const d = daISO(s); return d ? d.toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"}) : ""; };
+const dataCurta = s => { const d = daISO(s); return d ? d.toLocaleDateString("pt-BR", {day:"numeric", month:"short", year:"numeric"}) : ""; };
+const diasEntre = (a, b) => Math.round((daISO(b) - daISO(a)) / 864e5);
+const E = fEsc;
+const TXT = Object.fromEntries(TEXTOS.map(t => [t.id, t]));
+const RITO = Object.fromEntries(RITOS.map(r => [r.id, r]));
+const SOM = Object.fromEntries(SOMBRA.map(s => [s.id, s]));
+
+/* ================================================================ ícones */
+const IC = {
+  sombra:'<path d="M12 21v-6M7 15h10a5 5 0 0 0-1-9.9A5 5 0 0 0 7 7a4 4 0 0 0 0 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  passagens:'<path d="M5 21V10a7 7 0 0 1 14 0v11M9 21v-8M15 21v-8M3 21h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  mesa:'<path d="M3 10h18M6 10l-1 10M18 10l1 10M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  estacoes:'<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  pomar:'<path d="M12 21v-8M12 13c-4 0-6-2.5-6-5.5S8.5 2 12 2s6 2.5 6 5.5S16 13 12 13z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="7" r="1" fill="currentColor"/><circle cx="14" cy="9" r="1" fill="currentColor"/>',
+  horta:'<path d="M3 20h18M6 20v-4M6 16c0-2 2-3 3-3M6 16c0-2-2-3-3-3M12 20v-5M12 15c0-2 2-3 3-3M12 15c0-2-2-3-3-3M18 20v-4M18 16c0-2 2-3 3-3M18 16c0-2-2-3-3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  fonte:'<path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9zM4 21h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  jardineiro:'<path d="M4 14h10l3-4h3M6 14v5h8v-5M9 10V6a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  muda:'<path d="M12 21v-9M12 12c0-4 3-7 7-7 0 4-3 7-7 7zM12 15c0-3-2.5-5.5-6-5.5 0 3.5 2.5 5.5 6 5.5zM5 21h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  porta:'<path d="M4 21V9l8-5 8 5v12M4 21h16M10 21v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  pessoa:'<circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
+};
+const COR = id => ({sombra:"var(--n-sombra)", passagens:"var(--n-passagens)", mesa:"var(--n-mesa)"}[id] || "var(--n-fechado)");
+
+/* ================================================================ aparência */
+function aplicarAjustes(){
+  const r = document.documentElement;
+  if(S.ajustes.tema === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", S.ajustes.tema);
+  if(S.ajustes.letra === "normal") r.removeAttribute("data-letra"); else r.setAttribute("data-letra", S.ajustes.letra);
+}
+
+/* ================================================================ leituras */
+function textoDe(id, campo, corte){
+  const t = TXT[id]; if(!t) return "";
+  let s = t[campo] || "";
+  if(corte && corte[campo]){ const i = s.indexOf(corte[campo]); if(i >= 0) s = s.slice(0, i + corte[campo].length); }
+  return s;
+}
+function blocoLeitura(id, o){
+  o = o || {};
+  const t = TXT[id]; if(!t) return "";
+  const pt = t.lingua === "português";
+  const principal = pt ? textoDe(id, "original", o.corte) : textoDe(id, "traducao", o.corte);
+  const orig = pt ? "" : textoDe(id, "original", o.corte);
+  return `<div class="leitura${o.grande?" rot-leitura":""}"><div class="txt">${E(principal)}</div>
+    <div class="ref">${E(t.ref)}${pt?"":" · tradução do Jardim"}</div>
+    ${orig?`<details${S.ajustes.original?" open":""}><summary>ver original (${E(t.lingua)})</summary><div class="txt">${E(orig)}</div></details>`:""}
+    ${t.nota&&o.nota?`<p class="discreto peq">${E(t.nota)}</p>`:""}</div>`;
+}
+
+/* ================================================================ navegação */
+let ABA = "jardim", CAD = "lembrados";
+function irAba(a){ ABA = a; render(); window.scrollTo(0, 0); }
+function render(){
+  aplicarAjustes();
+  const abas = [["jardim","Jardim"],["passagens","Passagens"],["mesa","Mesa"],["caderno","Caderno"]];
+  let h = `<header class="f-cab"><h1>Jardim</h1><p>A vida em comum: perdas, chegadas, encontros.</p>
+    <button class="f-cfg f-noti-ponto" type="button" aria-label="Ajustes" ${ABA==="cfg"?'aria-current="page"':""} onclick="irAba('cfg')">⚙</button></header>
+    <nav class="f-abas" role="tablist">${abas.map(([id,n]) => `<button role="tab" aria-selected="${ABA===id}" onclick="irAba('${id}')">${n}</button>`).join("")}</nav>
+    <div class="sombra-faixa"><button type="button" onclick="sombraPerdi()"><span>Perdi alguém</span><small>Sombra</small></button>
+      <button type="button" onclick="sombraPesado()"><span>Está pesado</span><small>Sombra</small></button></div>`;
+  h += ({jardim:vJardim, passagens:vPassagens, mesa:vMesa, caderno:vCaderno, cfg:vCfg}[ABA] || vJardim)();
+  document.getElementById("app").innerHTML = h;
+  if(typeof fNotiMarca === "function") fNotiMarca();
+}
+
+/* ================================================================ aba Jardim */
+function mesaPendente(){ return S.mesas.find(m => !m.feita); }
+function portaFeita(){ return S.porta.length >= PORTA_ACABA_COM; }
+function cartaoLink(acao, etq, titulo, sub){ return `<button class="cartao" type="button" onclick="${acao}"><div class="etq">${etq}</div><b>${titulo}</b>${sub?`<p class="discreto peq" style="margin:2px 0 0">${sub}</p>`:""}</button>`; }
+function porVir(){
+  const itens = [], h = hoje();
+  const m = mesaPendente();
+  if(m) itens.push({d:m.data, html:cartaoLink("irAba('mesa')", "Mesa", m.aberta ? "Mesa aberta agora" : "Mesa: " + E(dataLonga(m.data)), [m.hora, m.lugar].filter(Boolean).map(E).join(" · "))});
+  S.ritos.filter(r => r.estado === "guardado").forEach(r => itens.push({d:r.data||h, html:cartaoLink("irAba('passagens')", "Passagem guardada", E(RITO[r.rito].nome) + (r.N?" · "+E(r.N):""), r.data?E(dataLonga(r.data)):"")}));
+  const abertos = S.combinados.filter(c => !c.feito).length;
+  if(abertos) itens.push({d:h, html:cartaoLink("CAD='combinados';irAba('caderno')", "Combinados", abertos + " em aberto", "")});
+  S.ritos.filter(r => r.estado === "feito" && r.rito === "PS-DESP" && r.feitoEm).forEach(r => {
+    const d = daISO(r.feitoEm); d.setFullYear(d.getFullYear() + 1); const alvo = iso(d), dif = diasEntre(h, alvo);
+    if(dif <= 14 && dif >= -14) itens.push({d:alvo, html:`<div class="cartao"><div class="etq">Lembrança</div><b>Um ano da despedida de ${E(r.N||"")}</b><p class="discreto peq" style="margin:2px 0 0">${E(dataLonga(alvo))}. Talvez valha juntar quem estava lá.</p></div>`});
+  });
+  S.voltar.filter(v => !v.feito && v.data <= h).forEach(v => itens.push({d:v.data, html:cartaoLink(`sessao('${v.sessao}')`, "Sombra", "Voltar: " + E(SOM[v.sessao].nome), "Você pediu para voltar a esta sessão.")}));
+  return itens.sort((a,b) => a.d < b.d ? -1 : 1).map(i => i.html).join("");
+}
+function vJardim(){
+  let h = "";
+  const pv = porVir();
+  h += `<div class="f-rot">Por vir</div>` + (pv || `<p class="vazio">Nada marcado. Quando houver uma Mesa, um rito guardado ou um combinado, aparece aqui.</p>`);
+  if(!portaFeita()){
+    const prox = PORTA.find(p => !S.porta.includes(p.id));
+    h += `<div class="f-rot">Porta · primeiros passos (${S.porta.length} de ${PORTA_ACABA_COM})</div><div class="f-mao mini">` +
+      PORTA.map((p, i) => fCarta({c:"var(--terra)", icone:IC.porta, naipe:"Porta", num:i+1, titulo:p.nome, feita:S.porta.includes(p.id), destaque:prox&&prox.id===p.id, acao:`porta('${p.id}')`})).join("") + `</div>`;
+  }
+  const ordem = CANTEIROS.slice();
+  const ch = S.ajustes.chegada;
+  const primeiro = ch === "sozinho" ? "sombra" : ch === "vou conduzir alguma coisa" ? "passagens" : ch === "com amigos" ? "mesa" : null;
+  if(primeiro) ordem.sort((a,b) => (b.id===primeiro) - (a.id===primeiro));
+  h += `<div class="f-rot">Os canteiros</div><div class="f-mao">` + ordem.map(c => fCarta({c:COR(c.id), icone:IC[c.id], naipe:c.sub, titulo:c.nome, passo:c.aberto?c.txt:"ainda fechado", fechada:!c.aberto, acao:`canteiro('${c.id}')`})).join("") + `</div>`;
+  h += `<div class="epigrafe">"…que a morte me encontre plantando minhas couves, sem me importar com ela, e menos ainda com o meu jardim imperfeito."<small>Montaigne, Ensaios I.20</small></div>`;
+  return h;
+}
+function canteiro(id){
+  if(id === "sombra") sombraPesado();
+  else if(id === "passagens") irAba("passagens");
+  else if(id === "mesa") irAba("mesa");
+}
+
+/* ================================================================ fluxo genérico (tela cheia) */
+let F = null;
+function abrirTela(html){ const t = document.getElementById("tela"); t.innerHTML = html; document.body.classList.add("na-tela"); t.scrollTop = 0; }
+function fecharTela(){ pararRelogio(); soltarTela(); document.body.classList.remove("na-tela"); document.getElementById("tela").innerHTML = ""; F = null; render(); }
+function fluxo(o){ pararRelogio(); F = Object.assign({i:0, R:{}}, o); desenharFluxo(); }
+function desenharFluxo(){
+  pararRelogio();
+  const t = F.telas[F.i];
+  const corpo = typeof t.html === "function" ? t.html() : t.html;
+  const ult = F.i === F.telas.length - 1;
+  abrirTela(`<div class="tela-in" style="--c:${F.cor||"var(--terra)"}">
+    <div class="tela-topo"><span class="kick">${E(F.kicker||"")}</span><button class="leve" onclick="sairFluxo()">Sair</button></div>
+    <div class="barra">${F.telas.map((_, k) => `<span class="${k===F.i?"on":k<F.i?"feito":""}"></span>`).join("")}</div>
+    ${F.titulo&&F.i===0?`<h2>${E(F.titulo)}</h2>`:""}
+    ${corpo}
+    ${F.rodape||""}
+  </div>
+  ${t.semNav?"":`<div class="tela-nav"><div>${F.i>0?`<button onclick="fluxoVoltar()">Voltar</button>`:""}<button class="pri" onclick="fluxoSeguir()">${t.botao || (ult?"Terminar":"Seguinte")}</button></div></div>`}`);
+}
+function colher(){
+  if(!F) return;
+  document.querySelectorAll("#tela [data-k]").forEach(el => {
+    const k = el.dataset.k;
+    if(el.type === "checkbox"){ if(!Array.isArray(F.R[k])) F.R[k] = []; F.R[k] = F.R[k].filter(v => v !== el.value); if(el.checked) F.R[k].push(el.value); }
+    else if(el.type === "radio"){ if(el.checked) F.R[k] = el.value; }
+    else F.R[k] = el.value;
+  });
+}
+function val(k){ return F && F.R && F.R[k] != null ? F.R[k] : ""; }
+function fluxoSeguir(){ colher(); if(F.i < F.telas.length - 1){ F.i++; desenharFluxo(); } else if(F.fim) F.fim(F.R); }
+function fluxoVoltar(){ colher(); if(F.i > 0){ F.i--; desenharFluxo(); } }
+function sairFluxo(){ fecharTela(); }
+
+/* campos dos passos */
+function campoLinha(k, ph){ return `<textarea data-k="${k}" placeholder="${E(ph||"")}">${E(val(k))}</textarea>`; }
+function campoLembrado(k, ph){
+  const sel = val(k+"_sel") || (S.lembrados.length ? S.lembrados[0].id : "nova");
+  const op = S.lembrados.map(l => `<option value="${l.id}" ${sel===l.id?"selected":""}>${E(l.nome)}</option>`).join("");
+  return `<div class="campo"><span>Quem</span><select data-k="${k}_sel" onchange="colher();desenharFluxo()">${op}<option value="nova" ${sel==="nova"?"selected":""}>+ outra pessoa</option></select></div>
+    ${sel==="nova"?`<div class="campo"><span>Nome</span><input data-k="${k}_nome" value="${E(val(k+"_nome"))}" autocomplete="off"></div>
+    <div class="grade2"><label class="campo"><span>Nasceu (se souber)</span><input type="date" data-k="${k}_nasc" value="${E(val(k+"_nasc"))}"></label>
+    <label class="campo"><span>Morreu (se souber)</span><input type="date" data-k="${k}_morte" value="${E(val(k+"_morte"))}"></label></div>
+    <label class="marca"><input type="checkbox" data-k="${k}_bicho" value="sim" ${(val(k+"_bicho")||[]).includes("sim")?"checked":""}>Era um bicho de estimação</label>`:""}
+    <div class="campo" style="margin-top:10px"><span>${E(ph||"Uma frase")}</span>${campoLinha(k+"_txt")}</div>`;
+}
+function guardarLembrado(k, origem, tipo){
+  const sel = F.R[k+"_sel"] || (S.lembrados.length ? S.lembrados[0].id : "nova");
+  const txt = (F.R[k+"_txt"] || "").trim();
+  let l;
+  if(sel === "nova"){
+    const nome = (F.R[k+"_nome"] || "").trim(); if(!nome) return null;
+    l = {id:uid(), nome, nasc:F.R[k+"_nasc"]||"", morte:F.R[k+"_morte"]||"", frase:"", lembrancas:[], bicho:(F.R[k+"_bicho"]||[]).includes("sim")};
+    S.lembrados.push(l);
+  } else l = S.lembrados.find(x => x.id === sel);
+  if(!l) return null;
+  if(txt){ if(tipo === "frase" && !l.frase) l.frase = txt; else l.lembrancas.push({data:hoje(), texto:txt, origem}); }
+  return l;
+}
+function campoCombinado(k){
+  return `<div class="grade2"><label class="campo"><span>Quem</span><input data-k="${k}_quem" value="${E(val(k+"_quem"))}" placeholder="eu, Ana…"></label>
+    <label class="campo"><span>Quando</span><input data-k="${k}_quando" value="${E(val(k+"_quando"))}" placeholder="quinta, amanhã…"></label></div>
+    <label class="campo"><span>O quê</span><input data-k="${k}_oque" value="${E(val(k+"_oque"))}"></label>`;
+}
+function guardarCombinado(k, origem){
+  const oque = (F.R[k+"_oque"] || "").trim(); if(!oque) return;
+  S.combinados.push({id:uid(), quem:(F.R[k+"_quem"]||"").trim(), oque, quando:(F.R[k+"_quando"]||"").trim(), origem, criado:hoje(), feito:false});
+}
+
+function htmlPasso(p, i){
+  if(typeof p === "string") return `<p class="passo">${E(p)}</p>`;
+  const k = "p" + i;
+  let h = p.t ? `<p class="passo">${E(p.t)}</p>` : "";
+  if(p.le) h += blocoLeitura(p.le);
+  if(p.lista) h += `<ul>${p.lista.map(x => `<li>${E(x)}</li>`).join("")}</ul>`;
+  if(p.nota) h += `<p class="discreto peq">${E(p.nota)}</p>`;
+  if(p.marcar){ const kk = p.chave || k; h += `<div class="cartao">${p.marcar.map(x => `<label class="marca"><input type="checkbox" data-k="${kk}" value="${E(x)}" ${(F.R[kk]||[]).includes(x)?"checked":""}>${E(x)}</label>`).join("")}</div>`; }
+  if(p.escolha){ const kk = p.chave || k; h += `<div class="cartao">${p.escolha.map(x => `<label class="marca"><input type="radio" name="${kk}" data-k="${kk}" value="${E(x)}" ${F.R[kk]===x?"checked":""}>${E(x)}</label>`).join("")}</div>`; }
+  if(p.escolheLer) h += p.escolheLer.map(id => `<details><summary>${E(TXT[id].ref)}</summary>${blocoLeitura(id)}</details>`).join("");
+  if(p.respostas){ const ms = (F.R.medos && F.R.medos.length) ? F.R.medos : ["não sei"]; h += ms.map(m => `<div class="cartao"><div class="etq">${E(m)}</div>${E(p.respostas[m]||"")}</div>`).join(""); }
+  if(p.silencio) h += `<div class="relogio" id="rel">${p.silencio}:00</div><div style="text-align:center"><button onclick="relogio(${p.silencio*60})">Começar o silêncio</button></div>`;
+  if(p.campo === "linha") h += campoLinha(k);
+  if(p.campo === "lista3") h += [0,1,2].map(j => `<div class="grade2" style="margin-bottom:8px"><input data-k="${k}_a${j}" value="${E(val(k+"_a"+j))}" placeholder="coisa ${j+1}"><input data-k="${k}_q${j}" value="${E(val(k+"_q"+j))}" placeholder="quem pode fazer"></div>`).join("");
+  if(p.campo === "duas") h += p.rotulos.map((r, j) => `<div class="campo"><span>${E(r)}</span>${campoLinha(k+"_"+j)}</div>`).join("");
+  if(p.campo === "lembrado") h += campoLembrado(k, F.tipo === "porta" ? "Uma frase sobre ela" : "Escreva aqui");
+  if(p.campo === "combinado") h += campoCombinado(k);
+  if(p.campo === "jardim") h += `<div id="ed-jardim">${editorJardim()}</div>`;
+  if(p.campo === "mesa") h += formMesa(k);
+  return h;
+}
+
+/* relógio calado (silêncio livre) e tela acesa */
+let REL = null;
+function relogio(seg){
+  pararRelogio(); const fim = Date.now() + seg * 1000;
+  const tick = () => { const el = document.getElementById("rel"); const r = Math.max(0, Math.round((fim - Date.now())/1000)); if(el) el.textContent = Math.floor(r/60) + ":" + String(r%60).padStart(2,"0"); if(r <= 0){ pararRelogio(); if(el) el.textContent = "—"; } };
+  tick(); REL = setInterval(tick, 500);
+}
+function pararRelogio(){ if(REL){ clearInterval(REL); REL = null; } }
+let WAKE = null, ACESA = false;
+async function prenderTela(){ ACESA = true; try{ if(navigator.wakeLock && !WAKE){ WAKE = await navigator.wakeLock.request("screen"); WAKE.addEventListener("release", () => WAKE = null); } }catch(e){} }
+function soltarTela(){ ACESA = false; try{ if(WAKE) WAKE.release(); }catch(e){} WAKE = null; }
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && ACESA) prenderTela(); });
+
+/* ================================================================ Porta */
+function porta(id){
+  const P = PORTA.find(p => p.id === id);
+  const telas = [];
+  if(P.pesado) telas.push({html:`<p class="passo">Esta pode ser pesada. Se não for hora, tudo bem: ela não é exigida para a Porta acabar.</p>`, botao:"Começar"});
+  P.passos.forEach((p, i) => telas.push({html:() => htmlPasso(p, i)}));
+  if(P.ato) telas.push({html:`<div class="cartao"><div class="etq">Ato</div><p class="passo" style="margin:0">${E(P.ato)}</p></div>`});
+  if(P.texto) telas.push({html:`<p class="discreto">Um texto para levar.</p>` + blocoLeitura(P.texto)});
+  fluxo({tipo:"porta", kicker:"Porta · " + id.replace("PJ",""), titulo:P.nome, telas, fim:R => {
+    P.passos.forEach((p, i) => {
+      if(typeof p !== "object") return;
+      if(p.campo === "lembrado") guardarLembrado("p"+i, "Porta", "frase");
+      if(p.campo === "mesa") guardarMesaDoForm("p"+i);
+      if(p.chave === "chegada" && R.chegada) S.ajustes.chegada = R.chegada;
+    });
+    if(!S.porta.includes(id)) S.porta.push(id);
+    salvar(); fecharTela();
+  }});
+}
+
+/* lista do jardim (PJ2 e ⚙) */
+function editorJardim(){
+  return `<div class="cartao">${S.jardim.length ? S.jardim.map(p => `<div class="marca" style="justify-content:space-between"><span><button class="leve" style="padding:2px 8px;font-size:20px" aria-label="${p.estrela?"tirar estrela":"pôr estrela"}" onclick="estrela('${p.id}')">${p.estrela?"★":"☆"}</button>${E(p.nome)}</span><button class="leve peq" onclick="tirarJardim('${p.id}')">tirar</button></div>`).join("") : `<p class="vazio" style="margin:0">Ninguém ainda.</p>`}</div>
+    <div style="display:flex;gap:8px"><input id="novo-nome" placeholder="Nome" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();porNoJardim()}"><button onclick="porNoJardim()">Pôr</button></div>`;
+}
+function redesenharJardim(){ const el = document.getElementById("ed-jardim"); if(el) el.innerHTML = editorJardim(); }
+function porNoJardim(){ const i = document.getElementById("novo-nome"); const n = (i.value||"").trim(); if(!n) return; S.jardim.push({id:uid(), nome:n, estrela:false}); salvar(); redesenharJardim(); const j = document.getElementById("novo-nome"); if(j) j.focus(); }
+function estrela(id){ const p = S.jardim.find(x => x.id === id); if(p){ p.estrela = !p.estrela; salvar(); redesenharJardim(); } }
+function tirarJardim(id){ S.jardim = S.jardim.filter(x => x.id !== id); salvar(); redesenharJardim(); }
+
+/* ================================================================ Sombra */
+function sombraPerdi(){
+  F = null;
+  abrirTela(`<div class="tela-in" style="--c:var(--n-sombra)"><div class="tela-topo"><span class="kick">Sombra</span><button class="leve" onclick="fecharTela()">Sair</button></div>
+    <h2>Quando foi?</h2>
+    ${SOMBRA.filter(s => s.grupo === "perdi").map(s => `<button class="cartao" type="button" onclick="sessao('${s.id}')"><b>${E(s.quando)}</b><br><span class="discreto peq">${E(s.nome)} · ${s.min} min</span></button>`).join("")}
+    <p class="peq discreto" style="margin-top:18px"><a href="#" onclick="abrirAjuda();return false">Ajuda</a></p></div>`);
+}
+function sombraPesado(){
+  F = null;
+  abrirTela(`<div class="tela-in" style="--c:var(--n-sombra)"><div class="tela-topo"><span class="kick">Sombra</span><button class="leve" onclick="fecharTela()">Sair</button></div>
+    <h2>O que está pesando?</h2>
+    ${SOMBRA.filter(s => s.grupo === "pesado").map(s => `<button class="cartao" type="button" onclick="sessao('${s.id}')"><b>${E(s.nome)}</b><br><span class="discreto peq">${s.curta?"uma página":s.min+" min"}</span></button>`).join("")}
+    <p class="discreto peq">Perdeu alguém? <a href="#" onclick="sombraPerdi();return false">Comece por aqui</a>.</p>
+    <p class="peq discreto" style="margin-top:18px"><a href="#" onclick="abrirAjuda();return false">Ajuda</a></p></div>`);
+}
+const regua = k => { const v = val(k) !== "" ? val(k) : 5; return `<div class="regua"><input type="range" min="0" max="10" step="1" data-k="${k}" value="${v}" oninput="this.nextElementSibling.value=this.value" style="flex:1" aria-label="de 0 a 10"><output>${v}</output></div><div class="discreto peq" style="display:flex;justify-content:space-between"><span>0 · leve</span><span>10 · muito pesado</span></div>`; };
+function sessao(id){
+  const s = SOM[id];
+  const telas = [];
+  if(s.ferir) telas.push({semNav:true, html:`<p class="passo">${E(FERIR)}</p><div class="linha-botoes"><button class="pri" onclick="abrirAjuda(true)">Sim</button><button onclick="fluxoSeguir()">Não</button></div><p class="discreto peq" style="margin-top:16px">Se for sim, a Ajuda abre com um telefone para ligar agora, de graça.</p>`});
+  if(s.curta){
+    s.passos.forEach((p, i) => telas.push({html:() => htmlPasso(p, i) + `<div class="linha-botoes">${s.caminho.map(c => `<button onclick="sessao('${c}')">${E(SOM[c].nome)}</button>`).join("")}<button onclick="abrirAjuda()">Ajuda</button></div>`, botao:"Fechar"}));
+    fluxo({tipo:"sombra", kicker:"Sombra", titulo:s.nome, cor:"var(--n-sombra)", telas, rodape:rodapeAjuda(), fim:() => { S.sombra.push({id:uid(), sessao:id, data:hoje()}); salvar(); fecharTela(); }});
+    return;
+  }
+  telas.push({html:() => (s.intro?`<p class="discreto">${E(s.intro)}</p>`:"") + `<p class="passo">Quanto isso pesa agora?</p>` + regua("notaAntes")});
+  s.passos.forEach((p, i) => telas.push({html:() => htmlPasso(p, i)}));
+  telas.push({html:() => {
+    let h = `<div class="cartao"><div class="etq">Ato</div><p class="passo" style="margin:0">${E(s.ato||"")}</p></div>`;
+    if(s.atoTarde){ const l = lembradoEscolhido(); const tarde = !l || !l.morte || diasEntre(l.morte, hoje()) > s.atoTarde.dias; if(tarde) h += blocoLeitura(s.atoTarde.texto) + `<p class="passo">${E(s.atoTarde.ato)}</p>`; }
+    if(s.voltar) h += `<label class="marca"><input type="checkbox" data-k="voltar" value="sim" ${(val("voltar")||[]).includes("sim")?"checked":""}>${E(s.voltar.txt)}</label>`;
+    if(s.ponte) h += `<p class="discreto peq">${E(s.ponte)}</p>`;
+    return h;
+  }});
+  telas.push({html:() => `<p class="passo">E agora, quanto pesa?</p>` + regua("notaDepois")});
+  telas.push({html:() => (s.texto?`<details><summary>Ler um texto</summary>${blocoLeitura(s.texto)}</details>`:"") + (s.leve?`<details><summary>Um pouco de leveza</summary>${blocoLeitura(s.leve)}</details>`:"") + `<p class="passo">${E(s.fim || "Feito. Guardado no Caderno.")}</p>`});
+  fluxo({tipo:"sombra", kicker:"Sombra · " + s.nome, titulo:s.nome, cor:"var(--n-sombra)", telas, rodape:rodapeAjuda(), fim:R => {
+    const respostas = {};
+    s.passos.forEach((p, i) => {
+      if(typeof p !== "object") return;
+      const k = "p" + i;
+      if(p.campo === "lembrado"){ const l = guardarLembrado(k, s.nome, "lembranca"); if(l && R[k+"_txt"]) respostas[p.t] = l.nome + ": " + R[k+"_txt"]; }
+      else if(p.campo === "combinado") guardarCombinado(k, s.nome);
+      else if(p.campo === "linha" && R[k]) respostas[p.t] = R[k];
+      else if(p.campo === "duas") respostas[p.t] = p.rotulos.map((r, j) => R[k+"_"+j] ? r + ": " + R[k+"_"+j] : "").filter(Boolean).join(" · ");
+      else if(p.campo === "lista3") respostas[p.t] = [0,1,2].map(j => R[k+"_a"+j] ? R[k+"_a"+j] + (R[k+"_q"+j]?" ("+R[k+"_q"+j]+")":"") : "").filter(Boolean).join("; ");
+      if(p.marcar) respostas[p.t] = (R[p.chave||k]||[]).join(", ");
+      if(p.escolha) respostas[p.t] = R[p.chave||k] || "";
+    });
+    if((R.voltar||[]).includes("sim")){ const d = new Date(); d.setDate(d.getDate() + s.voltar.dias); S.voltar.push({id:uid(), sessao:id, data:iso(d), feito:false}); }
+    S.voltar.filter(v => v.sessao === id && v.data <= hoje()).forEach(v => v.feito = true);
+    S.sombra.push({id:uid(), sessao:id, data:hoje(), notaAntes:R.notaAntes, notaDepois:R.notaDepois, respostas});
+    salvar(); fecharTela();
+  }});
+}
+function lembradoEscolhido(){
+  const k = Object.keys(F.R).find(x => x.endsWith("_sel"));
+  const id = k ? F.R[k] : (S.lembrados[0]||{}).id;
+  if(id === "nova") return {morte:F.R[k.replace("_sel","") + "_morte"]};
+  return S.lembrados.find(l => l.id === id);
+}
+function rodapeAjuda(){ return `<p class="peq discreto" style="margin-top:22px"><a href="#" onclick="abrirAjuda();return false">Ajuda</a></p>`; }
+function abrirAjuda(urgente){
+  fFicha({c:"var(--n-sombra)", icone:IC.sombra, kicker:"Ajuda", titulo:urgente?"Ligue agora":"Ajuda",
+    corpo:(urgente?`<p class="passo"><b>Ligue agora para o 188.</b> É de graça, a qualquer hora, e alguém vai conversar com você.</p>`:"") +
+      AJUDA.map(a => `<div class="cartao"><b>${E(a.nome)}</b>${a.tel?` · <a href="tel:${a.tel}"><b>${E(a.contato)}</b></a>`:""}<p class="peq" style="margin:4px 0">${E(a.quando)}</p><span class="discreto peq">Conferido em ${E(dataCurta(a.conferido))}</span></div>`).join(""),
+    botoes:urgente?`<a class="btn pri" href="tel:188">Ligar 188</a>`:""});
+}
+
+/* ================================================================ Passagens */
+function vPassagens(){
+  let h = "";
+  const guard = S.ritos.filter(r => r.estado === "guardado");
+  if(guard.length) h += `<div class="f-rot">Guardados</div>` + guard.map(r => `<div class="cartao"><div class="etq">${E(RITO[r.rito].nome)}</div><b>${E(r.N||"sem nome")}</b>${r.data?` <span class="discreto peq">· ${E(dataLonga(r.data))}</span>`:""}
+    <div class="linha-botoes"><button class="pri" onclick="conduzir('${r.id}')">Conduzir</button><button onclick="montador('${r.rito}','${r.id}')">Mudar</button><button onclick="imprimir('${r.id}')">Imprimir</button><button class="leve" onclick="apagarRito('${r.id}')">Apagar</button></div></div>`).join("");
+  h += `<div class="f-rot">Os ritos</div><div class="f-mao">` + RITOS.map(r => fCarta({c:"var(--n-passagens)", icone:IC.passagens, naipe:"Passagem", titulo:r.nome, passo:r.aberto?r.resumo:"ainda fechado", fechada:!r.aberto, acao:`fichaRito('${r.id}')`})).join("") + `</div>`;
+  h += `<p class="discreto peq">Todo rito tem seis tempos: Chegar, Lembrar, Ler, Gesto, Compromisso e Mesa. Você usa o pronto ou monta do seu jeito. Na hora, a tela é só de quem conduz.</p>`;
+  return h;
+}
+function peca(r, id){ for(const t of r.tempos) for(const p of t.pecas) if(p.id === id) return p; return null; }
+const minPronto = r => r.pronto.reduce((s, id) => s + ((peca(r, id)||{}).min||0), 0);
+function fichaRito(id){
+  const r = RITO[id];
+  fFicha({c:"var(--n-passagens)", icone:IC.passagens, kicker:"Passagem", titulo:r.nome, info:[`pronto: cerca de ${minPronto(r)} min`],
+    corpo:`<p>${E(r.resumo)}</p><p><b>Quem conduz:</b> ${E(r.condutor)}</p>
+      <details><summary>Cuidados</summary><ul>${r.cuidados.map(c => `<li>${E(c)}</li>`).join("")}</ul></details>`,
+    botoes:`<button onclick="fFechar();montador('${id}',null,true)">Montar</button><button class="pri" onclick="fFechar();montador('${id}')">Usar o pronto</button>`});
+}
+let M = null;
+function montador(ritoId, guardadoId, abrir){
+  F = null;
+  const r = RITO[ritoId];
+  const g = guardadoId ? S.ritos.find(x => x.id === guardadoId) : null;
+  M = g ? JSON.parse(JSON.stringify(g)) : {id:uid(), rito:ritoId, N:"", data:"", bicho:false, acomp:["","",""], pecas:r.pronto.slice(), proprias:[], estado:"novo"};
+  M.abrir = !!abrir;
+  desenharMontador(true);
+}
+function desenharMontador(topo){
+  const r = RITO[M.rito];
+  const total = r.tempos.reduce((s, t) => s + t.pecas.filter(p => M.pecas.includes(p.id)).reduce((a, p) => a + p.min, 0), 0) + M.proprias.length * 2;
+  let h = `<div class="tela-in" style="--c:var(--n-passagens)"><div class="tela-topo"><span class="kick">Passagem · ${E(r.nome)}</span><button class="leve" onclick="fecharTela()">Sair</button></div>
+    <h2>${E(r.nome)}</h2>
+    <label class="campo"><span>${E(r.rotuloN)}</span><input id="m-n" value="${E(M.N)}" oninput="M.N=this.value" autocomplete="off"></label>
+    <label class="campo"><span>Data (se for guardar para depois)</span><input type="date" value="${E(M.data)}" oninput="M.data=this.value"></label>`;
+  h += r.variacoes.map(v => `<label class="marca"><input type="checkbox" ${M.bicho?"checked":""} onchange="variacao('${v.id}',this.checked)">${E(v.nome)}</label>`).join("");
+  if(r.acompanhantes) h += `<div class="campo" style="margin-top:10px"><span>Acompanhantes (de 1 a 3)</span>${[0,1,2].map(i => `<input style="margin-bottom:6px" value="${E(M.acomp[i]||"")}" oninput="M.acomp[${i}]=this.value" placeholder="nome">`).join("")}</div>`;
+  h += `<details><summary>Preparo</summary><ol>${r.preparo.map(p => `<li>${E(p)}</li>`).join("")}</ol></details>`;
+  h += `<div class="soma">Cerca de ${total} minutos</div>`;
+  r.tempos.forEach(t => {
+    const n = t.pecas.filter(p => M.pecas.includes(p.id)).length + M.proprias.filter(p => p.tempo === t.id).length;
+    const visiveis = t.pecas.filter(p => !p.so || M.bicho || M.pecas.includes(p.id));
+    h += `<details class="tempo-mont"${M.abrir?" open":""} data-tempo="${t.id}"><summary><span>${E(t.nome)}</span><span class="discreto peq">${n} ${n===1?"peça":"peças"}</span></summary>` +
+      visiveis.map(p => {
+        const prev = p.mec === "leitura" ? (textoDe(p.texto, TXT[p.texto].lingua === "português" ? "original" : "traducao", p.corte) || "").slice(0, 90) + "…" : "";
+        return `<label class="peca"><input type="checkbox" ${M.pecas.includes(p.id)?"checked":""} onchange="marcarPeca('${p.id}',this.checked)"><div><b>${E(p.nome)}</b> <span class="discreto peq">${p.min?p.min+" min":""}</span>${p.obs?`<small>${E(p.obs.replace(/\{N\}/g, M.N||"N"))}</small>`:""}${prev?`<small>${E(prev)}</small>`:""}</div></label>`;
+      }).join("") +
+      M.proprias.filter(p => p.tempo === t.id).map(p => `<div class="peca"><div><b>${E(p.nome)}</b> <span class="discreto peq">sua</span><small>${E(p.texto)}</small></div><button class="leve peq" onclick="tirarPropria('${p.id}')">tirar</button></div>`).join("") +
+      `<div class="peca"><div><button class="leve" style="padding-left:0" onclick="novaPropria('${t.id}')">+ escrever uma peça</button></div></div></details>`;
+  });
+  h += `<div class="linha-botoes" style="margin-top:16px"><button onclick="guardarRito()">Guardar para depois</button><button onclick="imprimir()">Imprimir as leituras</button></div></div>
+    <div class="tela-nav"><div><button class="pri" onclick="conduzir()">Conduzir agora</button></div></div>`;
+  const tela = document.getElementById("tela");
+  const y = tela.scrollTop;
+  const abertos = [...tela.querySelectorAll("details.tempo-mont[open]")].map(d => d.dataset.tempo);
+  abrirTela(h);
+  if(!topo){ tela.querySelectorAll("details.tempo-mont").forEach(d => { if(abertos.includes(d.dataset.tempo)) d.open = true; }); tela.scrollTop = y; }
+}
+function marcarPeca(id, on){ M.pecas = M.pecas.filter(x => x !== id); if(on) M.pecas.push(id); desenharMontador(); }
+function variacao(id, on){ const r = RITO[M.rito]; const v = r.variacoes.find(x => x.id === id); M.bicho = on; M.pecas = on ? v.pronto.slice() : r.pronto.slice(); desenharMontador(); }
+function novaPropria(tempo){
+  const nome = prompt("Nome da peça (por exemplo: Oração da tia Lúcia, Poema do neto)"); if(!nome) return;
+  const texto = prompt("O que acontece, ou o que será dito") || "";
+  M.proprias.push({id:uid(), tempo, nome, texto}); desenharMontador();
+}
+function tirarPropria(id){ M.proprias = M.proprias.filter(p => p.id !== id); desenharMontador(); }
+function guardarRito(){
+  const g = Object.assign({}, M, {estado:"guardado"}); delete g.abrir;
+  S.ritos = S.ritos.filter(x => x.id !== g.id); S.ritos.push(g); salvar(); M = null; ABA = "passagens"; fecharTela();
+}
+function apagarRito(id){ if(!confirm("Apagar este rito guardado?")) return; S.ritos = S.ritos.filter(x => x.id !== id); salvar(); render(); }
+function sequencia(rt){
+  const r = RITO[rt.rito], seq = [];
+  r.tempos.forEach(t => {
+    t.pecas.filter(p => rt.pecas.includes(p.id)).forEach(p => seq.push(Object.assign({tempo:t.id}, p)));
+    (rt.proprias||[]).filter(p => p.tempo === t.id).forEach(p => seq.push({tempo:t.id, id:p.id, nome:p.nome, fala:p.texto, mec:"propria", min:2}));
+  });
+  return seq;
+}
+let ROT = null;
+function conduzir(guardadoId){
+  const rt = guardadoId ? S.ritos.find(x => x.id === guardadoId) : M;
+  if(!sequencia(rt).length){ alert("Escolha ao menos uma peça."); return; }
+  if(!rt.N && !confirm("O nome ainda está vazio. Conduzir assim mesmo?")) return;
+  ROT = {rt:JSON.parse(JSON.stringify(rt)), seq:sequencia(rt), i:0, roda:0, comb:[]};
+  F = null; prenderTela(); desenharRoteiro();
+}
+const comN = s => String(s||"").replace(/\{N\}/g, (ROT && ROT.rt.N) || "N");
+function desenharRoteiro(){
+  pararRelogio();
+  const r = RITO[ROT.rt.rito], p = ROT.seq[ROT.i], ult = ROT.i === ROT.seq.length - 1;
+  let h = `<div class="tela-in" style="--c:var(--n-passagens)"><div class="tela-topo"><span class="kick">${E(r.nome)}${ROT.rt.N?" · "+E(ROT.rt.N):""}</span><button class="leve" onclick="sairRoteiro()">Sair</button></div>
+    <div class="tempos">${r.tempos.map(t => `<span class="${t.id===p.tempo?"on":""}">${E(t.nome)}</span>`).join("")}</div>
+    <div class="discreto peq">${E(p.nome)}${p.min?" · cerca de "+p.min+" min":""} · ${ROT.i+1} de ${ROT.seq.length}</div>`;
+  if(p.fala) h += `<div class="fala">${E(comN(p.fala))}</div>`;
+  if(p.mec === "leitura") h += blocoLeitura(p.texto, {grande:true, corte:p.corte});
+  if(p.id === "bv-acompanhantes" && (ROT.rt.acomp||[]).some(Boolean)) h += `<p class="passo">${(ROT.rt.acomp||[]).filter(Boolean).map(E).join(" · ")}</p>`;
+  if(p.obs) h += `<p class="discreto">${E(comN(p.obs))}</p>`;
+  if(p.modelo) h += `<details><summary>Um exemplo de tom</summary>${blocoLeitura(p.modelo)}</details>`;
+  if(p.le) h += `<details><summary>Para quem conduz</summary>${blocoLeitura(p.le)}</details>`;
+  if(p.mec === "silencio") h += `<div class="relogio" id="rel">${p.min}:00</div><div style="text-align:center"><button onclick="relogio(${p.min*60})">Começar o silêncio</button></div>`;
+  if(p.mec === "roda") h += `<div class="contador">Já falaram: <b id="roda-n">${ROT.roda}</b></div><button onclick="ROT.roda++;document.getElementById('roda-n').textContent=ROT.roda">+1 falou</button>`;
+  if(p.mec === "combinados") h += `<div class="cartao" style="margin-top:12px"><div class="etq">Combinados</div>${ROT.comb.map(c => `<p class="peq" style="margin:2px 0">${[c.quem, c.oque, c.quando].filter(Boolean).map(E).join(" · ")}</p>`).join("")}
+      <div class="grade2" style="margin-top:6px"><input id="cb-quem" placeholder="quem"><input id="cb-quando" placeholder="quando"></div><input id="cb-oque" placeholder="o quê" style="margin-top:6px"><button style="margin-top:8px" onclick="addComb()">Anotar</button></div>`;
+  h += `</div><div class="tela-nav"><div>${ROT.i>0?`<button onclick="passoRot(-1)">Anterior</button>`:""}<button class="pri" onclick="${ult?"terminarRoteiro()":"passoRot(1)"}">${ult?"Terminar":"Próximo"}</button></div></div>`;
+  abrirTela(h);
+}
+function passoRot(d){ ROT.i += d; ROT.roda = 0; desenharRoteiro(); }
+function addComb(){ const q = document.getElementById("cb-quem").value.trim(), o = document.getElementById("cb-oque").value.trim(), w = document.getElementById("cb-quando").value.trim(); if(!o) return; ROT.comb.push({quem:q, oque:o, quando:w}); desenharRoteiro(); }
+function sairRoteiro(){ if(!confirm("Sair do rito agora? O que foi montado não se perde se você o tinha guardado.")) return; ROT = null; fecharTela(); }
+function terminarRoteiro(){
+  const rt = ROT.rt, r = RITO[rt.rito];
+  if(confirm("Terminar e guardar no Caderno?")){
+    const feito = Object.assign({}, rt, {estado:"feito", feitoEm:hoje()}); delete feito.abrir;
+    S.ritos = S.ritos.filter(x => x.id !== feito.id); S.ritos.push(feito);
+    ROT.comb.forEach(c => S.combinados.push({id:uid(), quem:c.quem, oque:c.oque, quando:c.quando, origem:r.nome + (rt.N?" · "+rt.N:""), criado:hoje(), feito:false}));
+    if(r.depois === "lembrado" && rt.N && !S.lembrados.some(l => l.nome.toLowerCase() === rt.N.toLowerCase()))
+      S.lembrados.push({id:uid(), nome:rt.N, nasc:"", morte:hoje(), frase:"", lembrancas:[{data:hoje(), texto:"Despedida feita.", origem:"Despedida"}], bicho:!!rt.bicho});
+    salvar();
+  }
+  ROT = null; M = null; fecharTela();
+}
+
+/* impressão das leituras */
+function imprimir(guardadoId){
+  const rt = guardadoId ? S.ritos.find(x => x.id === guardadoId) : M;
+  const seq = sequencia(rt).filter(p => p.mec === "leitura");
+  if(!seq.length){ alert("Nenhuma leitura escolhida."); return; }
+  const r = RITO[rt.rito];
+  document.getElementById("imp").innerHTML = `<h1>${E(r.nome)}${rt.N?" · "+E(rt.N):""}</h1><div class="sub">${rt.data?E(dataLonga(rt.data)):""}</div>` +
+    seq.map(p => { const t = TXT[p.texto]; const pt = t.lingua === "português"; const tx = textoDe(p.texto, pt?"original":"traducao", p.corte);
+      return `<div class="lt"><h2>${E(p.nome)}</h2><div class="txt">${E(tx)}</div><div class="ref">${E(t.ref)}${pt?"":" · tradução do Jardim"}</div></div>`; }).join("");
+  window.print();
+}
+
+/* ================================================================ Mesa */
+function proximo20(base){
+  const d = base ? daISO(base) : new Date(); d.setHours(0,0,0,0);
+  const t = new Date(d.getFullYear(), d.getMonth(), 20);
+  if(base || t < d) t.setMonth(t.getMonth() + 1);
+  return iso(t);
+}
+function formMesa(k, m){
+  m = m || {};
+  const conv = (F && F.R[k+"_conv"]) ? F.R[k+"_conv"] : (m.convidados || []);
+  const v = (c, pad) => { const x = val(k+"_"+c); return x !== "" ? x : (pad || ""); };
+  return `<div class="grade2"><label class="campo"><span>Data</span><input type="date" data-k="${k}_data" value="${E(v("data", m.data !== undefined ? m.data : proximo20()))}"></label>
+    <label class="campo"><span>Hora</span><input type="time" data-k="${k}_hora" value="${E(v("hora", m.hora || "19:30"))}"></label></div>
+    <label class="campo"><span>Lugar</span><input data-k="${k}_lugar" value="${E(v("lugar", m.lugar))}" placeholder="em casa, na casa da Ana…"></label>
+    <label class="campo"><span>O que levar</span><input data-k="${k}_levar" value="${E(v("levar", m.levar))}" placeholder="um prato, nada, uma bebida…"></label>
+    ${S.jardim.length?`<div class="campo"><span>Quem vem</span><div class="cartao">${S.jardim.map(p => `<label class="marca"><input type="checkbox" data-k="${k}_conv" value="${p.id}" ${conv.includes(p.id)?"checked":""}>${E(p.nome)}${p.estrela?" ★":""}</label>`).join("")}</div></div>`:`<p class="discreto peq">Ponha nomes no seu jardim (Porta 2, ou ⚙) para escolher quem vem.</p>`}`;
+}
+function guardarMesaDoForm(k){
+  const R = F.R; if(!R[k+"_data"]) return null;
+  const m = {id:uid(), data:R[k+"_data"], hora:R[k+"_hora"]||"", lugar:(R[k+"_lugar"]||"").trim(), levar:(R[k+"_levar"]||"").trim(), convidados:R[k+"_conv"]||[], pergunta:sortearPergunta(), feita:false, aberta:false};
+  S.mesas.push(m); return m;
+}
+function sortearPergunta(){ const livres = PERGUNTAS.filter(p => !S.perguntasUsadas.includes(p.id)); const l = livres.length ? livres : PERGUNTAS; return l[Math.floor(Math.random() * l.length)].id; }
+function convite(m){
+  const d = daISO(m.data);
+  const tit = d && d.getDate() === 20 ? "Mesa do dia 20" : "Mesa";
+  return `${tit}: ${dataLonga(m.data)}${m.hora?", às "+m.hora:""}${m.lugar?", "+m.lugar:""}.${m.levar?" Traga "+m.levar+".":""} Se puder, avise se vem.`;
+}
+async function copiar(txt){
+  try{ await navigator.clipboard.writeText(txt); alert("Convite copiado. Agora é só colar e mandar."); }
+  catch(e){ fFicha({c:"var(--n-mesa)", icone:IC.mesa, kicker:"Mesa", titulo:"Convite", corpo:`<p class="discreto">Selecione e copie:</p><textarea id="conv-txt" style="min-height:120px">${E(txt)}</textarea>`}); setTimeout(() => { const t = document.getElementById("conv-txt"); if(t){ t.focus(); t.select(); } }, 50); }
+}
+function vMesa(){
+  let h = "";
+  const m = mesaPendente();
+  if(m){
+    const pg = PERGUNTAS.find(p => p.id === m.pergunta) || PERGUNTAS[0];
+    const nomes = m.convidados.map(id => (S.jardim.find(p => p.id === id)||{}).nome).filter(Boolean);
+    h += `<div class="cartao"><div class="etq">${m.aberta?"Mesa aberta":"Próxima Mesa"}</div><h3>${E(dataLonga(m.data))}</h3>
+      <p class="discreto" style="margin:0">${[m.hora, m.lugar, m.levar?"levar "+m.levar:""].filter(Boolean).map(E).join(" · ")}</p>
+      ${nomes.length?`<p class="peq" style="margin:6px 0 0">${nomes.map(E).join(", ")}</p>`:""}
+      <div class="f-rot" style="margin-top:12px">Pergunta da noite</div><p>${E(pg.texto)}</p>
+      <div class="linha-botoes" style="margin-top:0"><button class="leve" onclick="trocarPergunta()">Sortear outra</button><button class="leve" onclick="escolherPergunta()">Escolher</button></div>
+      <div class="linha-botoes">${m.aberta?`<button class="pri" onclick="fecharMesa()">Fechar a Mesa</button>`:`<button class="pri" onclick="abrirMesa()">Abrir a Mesa</button>`}
+        <button onclick="copiar(convite(mesaPendente()))">Copiar convite</button>${m.aberta?"":`<button onclick="editarMesa()">Mudar</button><button class="leve" onclick="apagarMesa()">Apagar</button>`}</div></div>`;
+  } else {
+    h += `<div class="cartao"><div class="etq">Mesa do dia 20</div><p>Um encontro de amigos todo mês, no dia 20 ou no mais perto que der, como no Jardim de Epicuro. Faltar não conta nada.</p>
+      <button class="pri" onclick="marcarMesa()">Marcar a próxima Mesa</button></div>`;
+  }
+  h += `<details><summary>As ${PERGUNTAS.length} perguntas</summary><ol>${PERGUNTAS.map(p => `<li${S.perguntasUsadas.includes(p.id)?' class="discreto"':""}>${E(p.texto)}${p.todas?' <span class="peq discreto">· todas as idades</span>':""}</li>`).join("")}</ol></details>`;
+  const feitas = S.mesas.filter(x => x.feita).sort((a,b) => a.data < b.data ? 1 : -1);
+  h += `<div class="f-rot">Encontros: ${S.encontros}</div>` + (feitas.length ? feitas.map(x => `<div class="cartao"><div class="etq">${E(dataCurta(x.data))}</div><p class="peq" style="margin:0 0 4px">${E((PERGUNTAS.find(p => p.id === x.pergunta)||{}).texto||"")}</p>${x.vale?`<p style="margin:0"><i>${E(x.vale)}</i></p>`:""}</div>`).join("") : `<p class="vazio">Nenhuma Mesa feita ainda.</p>`);
+  return h;
+}
+function marcarMesa(m){
+  fluxo({tipo:"mesa", kicker:"Mesa", titulo:m?"Mudar a Mesa":"Marcar a Mesa", cor:"var(--n-mesa)", telas:[{html:() => formMesa("mm", m), botao:"Guardar"}], fim:R => {
+    if(m){ if(R.mm_data) Object.assign(m, {data:R.mm_data, hora:R.mm_hora, lugar:(R.mm_lugar||"").trim(), levar:(R.mm_levar||"").trim(), convidados:R.mm_conv||[]}); }
+    else guardarMesaDoForm("mm");
+    salvar(); ABA = "mesa"; fecharTela();
+  }});
+}
+function editarMesa(){ marcarMesa(mesaPendente()); }
+function apagarMesa(){ if(!confirm("Apagar esta Mesa?")) return; const m = mesaPendente(); S.mesas = S.mesas.filter(x => x !== m); salvar(); render(); }
+function trocarPergunta(){ const m = mesaPendente(); const antes = m.pergunta; let n = 0; do{ m.pergunta = sortearPergunta(); n++; }while(m.pergunta === antes && n < 10); salvar(); render(); }
+function escolherPergunta(){
+  fFicha({c:"var(--n-mesa)", icone:IC.mesa, kicker:"Mesa", titulo:"Escolher a pergunta",
+    corpo:PERGUNTAS.map(p => `<button class="cartao" type="button" onclick="usarPergunta('${p.id}')">${E(p.texto)}${S.perguntasUsadas.includes(p.id)?' <span class="peq discreto">· já usada</span>':""}</button>`).join("")});
+}
+function usarPergunta(id){ mesaPendente().pergunta = id; salvar(); fFechar(); render(); }
+function abrirMesa(){
+  const m = mesaPendente(); const primeira = !S.mesas.some(x => x.feita);
+  const telas = MESA.abertura.map(p => ({html:() => {
+    let h = `<p class="passo">${E(p.t)}</p>`;
+    if(p.le) h += blocoLeitura(p.le, {grande:true});
+    if(p.primeira && primeira) h += `<p class="discreto">${E(p.primeiraObs)}</p>` + blocoLeitura(p.primeira);
+    if(p.pergunta) h += `<div class="fala">${E((PERGUNTAS.find(q => q.id === m.pergunta)||PERGUNTAS[0]).texto)}</div><p class="discreto">${E(p.fim)}</p>`;
+    return h;
+  }}));
+  telas[telas.length-1].botao = "Guardar o celular";
+  fluxo({tipo:"mesa", kicker:"Abrir a Mesa", cor:"var(--n-mesa)", telas, fim:() => { m.aberta = true; salvar(); ABA = "mesa"; fecharTela(); }});
+}
+function fecharMesa(){
+  const m = mesaPendente();
+  const telas = MESA.fecho.map(p => ({html:() => {
+    let h = `<p class="passo">${E(p.t)}</p>`;
+    if(p.le) h += `<details><summary>Ler</summary>${blocoLeitura(p.le)}</details>`;
+    if(p.campo === "vale") h += campoLinha("vale", "Uma ou duas frases");
+    if(p.campo === "combinado") h += campoCombinado("cb") + `<p class="discreto peq">Se ninguém precisa de nada, deixe em branco.</p>`;
+    if(p.proxima) h += formMesa("nx", {data:proximo20(m.data), hora:m.hora, lugar:"", levar:m.levar, convidados:m.convidados}) + `<p class="discreto peq">Se ainda não sabem, apague a data.</p>`;
+    return h;
+  }}));
+  fluxo({tipo:"mesa", kicker:"Fechar a Mesa", cor:"var(--n-mesa)", telas, fim:R => {
+    m.feita = true; m.aberta = false; m.vale = (R.vale||"").trim(); S.encontros++;
+    if(!S.perguntasUsadas.includes(m.pergunta)) S.perguntasUsadas.push(m.pergunta);
+    guardarCombinado("cb", "Mesa de " + dataCurta(m.data));
+    const nova = guardarMesaDoForm("nx");
+    salvar(); ABA = "mesa"; fecharTela();
+    if(nova) setTimeout(() => fFicha({c:"var(--n-mesa)", icone:IC.mesa, kicker:"Mesa", titulo:"Próxima Mesa marcada", corpo:`<p>${E(convite(nova))}</p>`, botoes:`<button class="pri" onclick="copiar(convite(mesaPendente()))">Copiar convite</button>`}), 50);
+  }});
+}
+
+/* ================================================================ Caderno */
+function vCaderno(){
+  const sub = [["lembrados","Pessoas lembradas"],["combinados","Combinados"],["feito","Feito"],["leituras","Leituras"]];
+  let h = `<div class="subabas" role="tablist">${sub.map(([id,n]) => `<button role="tab" aria-selected="${CAD===id}" onclick="CAD='${id}';render()">${n}</button>`).join("")}</div>`;
+  if(CAD === "lembrados"){
+    h += S.lembrados.length ? `<div class="f-mao">${S.lembrados.map(l => fCarta({c:"var(--terra)", icone:l.bicho?IC.muda:IC.pessoa, naipe:"lembrado", titulo:l.nome, meta:[l.nasc&&dataCurta(l.nasc), l.morte&&dataCurta(l.morte)].filter(Boolean).join(" – "), passo:l.frase, acao:`fichaLembrado('${l.id}')`})).join("")}</div>` : `<p class="vazio">Ninguém ainda. Quem você lembrar na Sombra, numa Despedida ou na Porta aparece aqui.</p>`;
+    h += `<button onclick="novoLembrado()">+ Lembrar alguém</button>`;
+  }
+  if(CAD === "combinados"){
+    const ab = S.combinados.filter(c => !c.feito), fe = S.combinados.filter(c => c.feito);
+    h += ab.length ? ab.map(c => `<label class="cartao marca"><input type="checkbox" onchange="combFeito('${c.id}',this.checked)"><span><b>${E(c.oque)}</b><br><span class="discreto peq">${[c.quem, c.quando, c.origem].filter(Boolean).map(E).join(" · ")}</span></span></label>`).join("") : `<p class="vazio">Nenhum combinado em aberto.</p>`;
+    h += `<button onclick="novoComb()">+ Anotar um combinado</button>`;
+    if(fe.length) h += `<details style="margin-top:14px"><summary>Feitos (${fe.length})</summary>${fe.map(c => `<p class="peq" style="margin:4px 0"><s>${E(c.oque)}</s> <span class="discreto">${[c.quem, c.origem].filter(Boolean).map(E).join(" · ")}</span> <button class="leve peq" onclick="combFeito('${c.id}',false)">reabrir</button></p>`).join("")}</details>`;
+  }
+  if(CAD === "feito"){
+    const it = [];
+    S.ritos.filter(r => r.estado === "feito").forEach(r => it.push({d:r.feitoEm, h:`<div class="cartao"><div class="etq">${E(RITO[r.rito].nome)} · ${E(dataCurta(r.feitoEm))}</div><b>${E(r.N||"")}</b><p class="peq discreto" style="margin:2px 0 0">${sequencia(r).filter(p => p.mec==="leitura").map(p => E(p.nome)).join(" · ")}</p></div>`}));
+    S.mesas.filter(m => m.feita).forEach(m => it.push({d:m.data, h:`<div class="cartao"><div class="etq">Mesa · ${E(dataCurta(m.data))}</div>${m.vale?`<i>${E(m.vale)}</i>`:`<span class="discreto">sem anotação</span>`}</div>`}));
+    S.sombra.forEach(s => it.push({d:s.data, h:`<div class="cartao"><div class="etq">Sombra · ${E(dataCurta(s.data))}</div><b>${E((SOM[s.sessao]||{}).nome||"")}</b>${s.notaAntes!=null&&s.notaAntes!==""?` <span class="discreto peq">· ${E(s.notaAntes)} → ${E(s.notaDepois)}</span>`:""}
+      ${s.respostas&&Object.values(s.respostas).some(Boolean)?`<details style="margin-top:8px"><summary>abrir o que escrevi</summary>${Object.entries(s.respostas).filter(([,v]) => v).map(([k,v]) => `<p class="peq"><span class="discreto">${E(k)}</span><br>${E(v)}</p>`).join("")}</details>`:""}</div>`}));
+    it.sort((a,b) => a.d < b.d ? 1 : -1);
+    h += it.length ? it.map(x => x.h).join("") : `<p class="vazio">Nada feito ainda.</p>`;
+  }
+  if(CAD === "leituras"){
+    const grupos = [["Despedida e luto", t => t.usos.some(u => /despedida|lembranca|sombra-perdi|pomar/.test(u))],
+      ["Boas-vindas", t => t.usos.some(u => /boas-vindas|nome/.test(u))],
+      ["Mesa e amizade", t => t.usos.some(u => /^mesa|horta/.test(u))],
+      ["Medo da morte e doença", t => t.usos.some(u => /medo|doenca/.test(u))],
+      ["O Jardim", () => true]];
+    const vistos = new Set();
+    grupos.forEach(([n, f]) => { const l = TEXTOS.filter(t => !vistos.has(t.id) && f(t)); if(!l.length) return; l.forEach(t => vistos.add(t.id));
+      h += `<div class="f-rot">${E(n)}</div>` + l.map(t => `<details><summary>${E(t.ref)}</summary>${blocoLeitura(t.id, {nota:true})}</details>`).join(""); });
+  }
+  return h;
+}
+function fichaLembrado(id){
+  const l = S.lembrados.find(x => x.id === id);
+  const datas = [l.nasc&&dataCurta(l.nasc), l.morte&&dataCurta(l.morte)].filter(Boolean).join(" – ");
+  fFicha({c:"var(--terra)", icone:l.bicho?IC.muda:IC.pessoa, kicker:"Pessoa lembrada", titulo:l.nome, info:datas?[datas]:[],
+    corpo:`${l.frase?`<p class="passo"><i>${E(l.frase)}</i></p>`:""}${l.lembrancas.length?l.lembrancas.map(x => `<div class="ff-nota"><b>${E(dataCurta(x.data))}${x.origem?" · "+E(x.origem):""}</b>${E(x.texto)}</div>`).join(""):`<p class="vazio">Nenhuma lembrança escrita ainda.</p>`}
+      <label class="campo"><span>Uma lembrança nova</span><textarea id="lb-novo"></textarea></label>`,
+    botoes:`<button class="leve" onclick="apagarLembrado('${id}')">Apagar</button><button onclick="editarLembrado('${id}')">Mudar</button><button class="pri" onclick="addLembranca('${id}')">Guardar lembrança</button>`});
+}
+function addLembranca(id){ const t = document.getElementById("lb-novo").value.trim(); if(!t) return; S.lembrados.find(x => x.id === id).lembrancas.push({data:hoje(), texto:t, origem:"Caderno"}); salvar(); render(); fichaLembrado(id); }
+function apagarLembrado(id){ if(!confirm("Apagar esta pessoa e as lembranças escritas? Isso não se desfaz.")) return; S.lembrados = S.lembrados.filter(x => x.id !== id); salvar(); fFechar(); render(); }
+function formLembrado(l){
+  return `<label class="campo"><span>Nome</span><input id="lf-nome" value="${E(l.nome||"")}"></label>
+    <div class="grade2"><label class="campo"><span>Nasceu</span><input type="date" id="lf-nasc" value="${E(l.nasc||"")}"></label><label class="campo"><span>Morreu</span><input type="date" id="lf-morte" value="${E(l.morte||"")}"></label></div>
+    <label class="campo"><span>Uma frase</span><textarea id="lf-frase">${E(l.frase||"")}</textarea></label>
+    <label class="marca"><input type="checkbox" id="lf-bicho" ${l.bicho?"checked":""}>Era um bicho de estimação</label>`;
+}
+function lerFormLembrado(l){ l.nome = document.getElementById("lf-nome").value.trim() || l.nome; l.nasc = document.getElementById("lf-nasc").value; l.morte = document.getElementById("lf-morte").value; l.frase = document.getElementById("lf-frase").value.trim(); l.bicho = document.getElementById("lf-bicho").checked; }
+function novoLembrado(){ fFicha({c:"var(--terra)", icone:IC.pessoa, kicker:"Caderno", titulo:"Lembrar alguém", corpo:formLembrado({}), botoes:`<button class="pri" onclick="salvarNovoLembrado()">Guardar</button>`}); }
+function salvarNovoLembrado(){ const l = {id:uid(), nome:"", lembrancas:[]}; lerFormLembrado(l); if(!l.nome) return; S.lembrados.push(l); salvar(); fFechar(); render(); }
+function editarLembrado(id){ const l = S.lembrados.find(x => x.id === id); fFicha({c:"var(--terra)", icone:IC.pessoa, kicker:"Caderno", titulo:"Mudar", corpo:formLembrado(l), botoes:`<button class="pri" onclick="salvarLembrado('${id}')">Guardar</button>`}); }
+function salvarLembrado(id){ const l = S.lembrados.find(x => x.id === id); lerFormLembrado(l); salvar(); render(); fichaLembrado(id); }
+function combFeito(id, on){ const c = S.combinados.find(x => x.id === id); c.feito = on; salvar(); render(); }
+function novoComb(){ fFicha({c:"var(--terra)", icone:IC.horta, kicker:"Caderno", titulo:"Combinado", corpo:`<div class="grade2"><label class="campo"><span>Quem</span><input id="nc-quem"></label><label class="campo"><span>Quando</span><input id="nc-quando"></label></div><label class="campo"><span>O quê</span><input id="nc-oque"></label>`, botoes:`<button class="pri" onclick="salvarComb()">Guardar</button>`}); }
+function salvarComb(){ const o = document.getElementById("nc-oque").value.trim(); if(!o) return; S.combinados.push({id:uid(), quem:document.getElementById("nc-quem").value.trim(), oque:o, quando:document.getElementById("nc-quando").value.trim(), origem:"Caderno", criado:hoje(), feito:false}); salvar(); fFechar(); render(); }
+
+/* ================================================================ ⚙ */
+function vCfg(){
+  const visto = S.exportado ? dataCurta(S.exportado) : "nunca";
+  return `<h2>Ajustes</h2>
+    <details><summary>Como usar</summary>
+      <p>O Jardim é de ocasiões, não de treino diário. Abra quando alguém morrer ou nascer, quando a saudade apertar, quando for dia de Mesa.</p>
+      <p><b>Sombra</b> (abaixo das abas): sessões curtas, para você sozinho. <b>Passagens</b>: ritos para grupos, com uma pessoa conduzindo; na hora, a tela é só dela. <b>Mesa</b>: o encontro dos amigos no dia 20. <b>Caderno</b>: quem você lembra, os combinados, o que foi feito e as leituras.</p>
+      <p>O Jardim não pede crença a ninguém. Em todo rito há um silêncio livre: cada um faz dele o que quiser.</p></details>
+    <button class="cartao f-noti-ponto" type="button" onclick="fNoticias()"><div class="etq">Notícias <span class="fni-ponto"></span></div><b>O que mudou no Jardim</b><p class="discreto peq fni-sub" style="margin:2px 0 0"></p></button>
+    <button class="cartao" type="button" onclick="location.href='https://nelsonsntn.github.io/largo/'"><div class="etq">Largo</div><b>← Voltar ao Largo</b><p class="discreto peq" style="margin:2px 0 0">Todos os apps num lugar só</p></button>
+    <button class="cartao" type="button" onclick="abrirAjuda()"><div class="etq">Ajuda</div><b>Telefones e onde procurar</b></button>
+    <details><summary>Seu jardim (${S.jardim.length} ${S.jardim.length===1?"pessoa":"pessoas"})</summary><div id="ed-jardim">${editorJardim()}</div></details>
+    <details><summary>Seu percurso</summary><p>Porta: ${S.porta.length} de ${PORTA.length}. Encontros: ${S.encontros}. Ritos feitos: ${S.ritos.filter(r => r.estado==="feito").length}. Pessoas lembradas: ${S.lembrados.length}.</p>
+      <p class="discreto peq">Última cópia de segurança: ${E(visto)}.</p>${S.porta.length<PORTA.length?`<button onclick="irAba('jardim')">Ver a Porta</button>`:""}</details>
+    <div class="cartao"><div class="etq">Aparência</div>
+      <label class="campo"><span>Tema</span><select onchange="S.ajustes.tema=this.value;salvar();render()">${[["auto","Igual ao celular"],["light","Claro"],["dark","Escuro"]].map(([v,n]) => `<option value="${v}" ${S.ajustes.tema===v?"selected":""}>${n}</option>`).join("")}</select></label>
+      <label class="campo"><span>Letra</span><select onchange="S.ajustes.letra=this.value;salvar();render()">${[["normal","Normal"],["grande","Grande"],["maior","Maior"]].map(([v,n]) => `<option value="${v}" ${S.ajustes.letra===v?"selected":""}>${n}</option>`).join("")}</select></label>
+      <label class="marca"><input type="checkbox" ${S.ajustes.original?"checked":""} onchange="S.ajustes.original=this.checked;salvar()">Mostrar o original nas leituras</label></div>
+    <details><summary>Instalar</summary><p>Instale o Jardim na tela inicial: ele passa a funcionar sem internet, e o celular não apaga os seus dados. No Android, menu ⋮ → "Instalar app". No iPhone, botão de compartilhar → "Adicionar à Tela de Início".</p></details>
+    <div class="cartao"><div class="etq">Seus dados</div><p class="peq">Tudo fica só neste aparelho. Faça uma cópia de vez em quando.</p>
+      <div class="linha-botoes"><button onclick="exportar()">Exportar</button><label class="btn">Importar<input type="file" accept="application/json,.json" style="display:none" onchange="importar(this.files[0])"></label><button class="leve" onclick="apagarTudo()">Apagar tudo</button></div></div>`;
+}
+function exportar(){
+  const incluir = confirm("O arquivo pode incluir o que você escreveu na Sombra. Incluir?\n\nOK = incluir · Cancelar = deixar de fora");
+  const d = JSON.parse(JSON.stringify(S));
+  if(!incluir) d.sombra = d.sombra.map(s => ({id:s.id, sessao:s.sessao, data:s.data}));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 1)], {type:"application/json"}));
+  a.download = "jardim-" + hoje() + ".json"; document.body.appendChild(a); a.click(); a.remove();
+  S.exportado = hoje(); salvar(); render();
+}
+function importar(arq){
+  if(!arq) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const d = JSON.parse(r.result);
+      ["jardim","lembrados","ritos","mesas","combinados","sombra","voltar"].forEach(k => { (d[k]||[]).forEach(x => { if(!S[k].some(y => y.id === x.id)) S[k].push(x); }); });
+      (d.porta||[]).forEach(x => { if(!S.porta.includes(x)) S.porta.push(x); });
+      (d.perguntasUsadas||[]).forEach(x => { if(!S.perguntasUsadas.includes(x)) S.perguntasUsadas.push(x); });
+      S.encontros = Math.max(S.encontros, d.encontros||0); S.iniciado = true;
+      salvar(); render(); alert("Importado. Nada do que já estava aqui foi apagado.");
+    }catch(e){ alert("Não consegui ler esse arquivo."); }
+  };
+  r.readAsText(arq);
+}
+function apagarTudo(){ if(!confirm("Apagar todos os dados do Jardim neste aparelho? Isso não se desfaz.")) return; if(!confirm("Tem certeza? Pessoas lembradas, Mesas e combinados vão embora.")) return; localStorage.removeItem(KEY); S = carregar(); ABA = "jardim"; render(); }
+
+/* ================================================================ primeira abertura */
+function boasVindas(){
+  abrirTela(`<div class="tela-in"><div class="sulcos"></div><h2 style="font-size:32px">Jardim</h2>
+    <div class="epigrafe" style="margin:0 0 18px">"…que a morte me encontre plantando minhas couves, sem me importar com ela, e menos ainda com o meu jardim imperfeito."<small>Montaigne, Ensaios I.20</small></div>
+    <p class="passo">O Jardim é para a vida em comum: perdas, chegadas, encontros. Não pede crença a ninguém.</p>
+    <div class="cartao"><b>Se você chegou aqui porque perdeu alguém,</b> comece por aqui.<div class="linha-botoes"><button class="pri" onclick="iniciar();sombraPerdi()">Perdi alguém</button></div></div>
+    <div class="linha-botoes"><button onclick="iniciar();fecharTela();porta('PJ1')">Começar pela Porta</button><button class="leve" onclick="iniciar();fecharTela()">Só olhar</button></div>
+    <p class="discreto peq" style="margin-top:22px">Tudo o que você escrever fica só neste aparelho. Instale o Jardim na tela inicial (⚙ → Instalar) para não perder nada.</p></div>`);
+}
+function iniciar(){ S.iniciado = true; salvar(); }
+
+/* ================================================================ início */
+render();
+fNotiIniciar({lista:NOTICIAS, chave:"jardim-noticias", app:"Jardim", artigo:"no", jaUsava:localStorage.getItem(KEY) != null});
+if(!S.iniciado) boasVindas();
+if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
