@@ -62,6 +62,8 @@ label{display:block}
 .cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:14px 16px;margin:0 0 12px;box-shadow:var(--f-sombra)}
 .cartao .etq{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:2px}
 button.cartao{display:block;width:100%;text-align:left;font-weight:400}
+button.cartao.mais-dia{border-style:dashed;box-shadow:none;margin-top:18px}
+button.cartao.mais-dia b{font-size:1.1em}
 .linha-botoes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .campo{margin:0 0 12px}
 .campo>span{display:block;font-size:14px;color:var(--suave);margin:0 0 4px}
@@ -658,6 +660,10 @@ function fNoticias(){
 /*NOTICIAS-JS-FIM*/
 
 const NOTICIAS = [
+  {id:"2026-12-03-enxuta", titulo:"Jardim mais limpo", itens:[
+    "A primeira página agora mostra só o que é do dia: o que está por vir e, enquanto durar, a Porta.",
+    "Os canteiros foram para “＋ Acrescentar ao dia”, no fim da página. As abas Passagens e Mesa e a Sombra, logo abaixo das abas, continuam onde estavam."
+  ]},
   {id:"2026-12-03-endereco", titulo:"Endereço novo: clarejo.com.br", itens:[
     "Os apps da família ganharam casa própria. Agora o Jardim fica em clarejo.com.br/jardim, e o endereço antigo continua funcionando: ele traz você para cá.",
     "Por ser um endereço novo, o navegador o trata como outro site: o que você tinha salvo no endereço antigo não veio junto, e o percurso recomeça aqui.",
@@ -875,10 +881,10 @@ function render(){
   let h = `<header class="f-cab dois"><h1>Jardim</h1><p>A vida em comum: perdas, chegadas, encontros.</p>
     <button class="f-cfg f-ferr" type="button" aria-label="Ferramentas" title="Ferramentas" ${ABA==="ferramentas"?'aria-current="page"':""} onclick="irAba('ferramentas')">${ICO_FERR}</button>
     <button class="f-cfg f-noti-ponto" type="button" aria-label="Ajustes" ${ABA==="cfg"?'aria-current="page"':""} onclick="irAba('cfg')">⚙</button></header>
-    <nav class="f-abas" role="tablist">${abas.map(([id,n]) => `<button role="tab" aria-selected="${ABA===id}" onclick="irAba('${id}')">${n}</button>`).join("")}</nav>
+    <nav class="f-abas" role="tablist">${abas.map(([id,n]) => `<button role="tab" aria-selected="${(ABA==="mais"?"jardim":ABA)===id}" onclick="irAba('${id}')">${n}</button>`).join("")}</nav>
     <div class="sombra-faixa"><button type="button" onclick="sombraPerdi()"><span>Perdi alguém</span><small>Sombra</small></button>
       <button type="button" onclick="sombraPesado()"><span>Está pesado</span><small>Sombra</small></button></div>`;
-  h += ({jardim:vJardim, passagens:vPassagens, mesa:vMesa, caderno:vCaderno, cfg:vCfg, ferramentas:vFerramentas}[ABA] || vJardim)();
+  h += ({jardim:vJardim, passagens:vPassagens, mesa:vMesa, caderno:vCaderno, cfg:vCfg, ferramentas:vFerramentas, mais:vMais}[ABA] || vJardim)();
   document.getElementById("app").innerHTML = h;
   if(typeof fNotiMarca === "function") fNotiMarca();
 }
@@ -910,13 +916,20 @@ function vJardim(){
     h += `<div class="f-rot">Porta · primeiros passos (${S.porta.length} de ${PORTA_ACABA_COM})</div><div class="f-mao mini">` +
       PORTA.map((p, i) => fCarta({c:"var(--terra)", icone:IC.porta, naipe:"Porta", num:i+1, titulo:p.nome, feita:S.porta.includes(p.id), destaque:prox&&prox.id===p.id, acao:`porta('${p.id}')`})).join("") + `</div>`;
   }
+  h += `<button class="cartao mais-dia" type="button" onclick="irAba('mais')"><b>＋ Acrescentar ao dia</b><p class="discreto peq" style="margin:2px 0 0">os canteiros: Sombra, Passagens, Mesa e os que ainda vão abrir</p></button>`;
+  h += `<div class="epigrafe">"…que a morte me encontre plantando minhas couves, sem me importar com ela, e menos ainda com o meu jardim imperfeito."<small>Montaigne, Ensaios I.20</small></div>`;
+  return h;
+}
+/* Acrescentar ao dia: o que não é do dia sai do Jardim e fica aqui */
+function vMais(){
   const ordem = CANTEIROS.slice();
   const ch = S.ajustes.chegada;
   const primeiro = ch === "sozinho" ? "sombra" : ch === "vou conduzir alguma coisa" ? "passagens" : ch === "com amigos" ? "mesa" : null;
   if(primeiro) ordem.sort((a,b) => (b.id===primeiro) - (a.id===primeiro));
-  h += `<div class="f-rot">Os canteiros</div><div class="f-mao">` + ordem.map(c => fCarta({c:COR(c.id), icone:IC[c.id], naipe:c.sub, titulo:c.nome, passo:c.aberto?c.txt:"ainda fechado", fechada:!c.aberto, acao:`canteiro('${c.id}')`})).join("") + `</div>`;
-  h += `<div class="epigrafe">"…que a morte me encontre plantando minhas couves, sem me importar com ela, e menos ainda com o meu jardim imperfeito."<small>Montaigne, Ensaios I.20</small></div>`;
-  return h;
+  return `<button class="leve" type="button" onclick="irAba('jardim')">← Jardim</button>
+    <div class="f-dia"><h2>Acrescentar ao dia</h2><span>os canteiros</span></div>
+    <p class="discreto">O que está por vir já basta. Isto é para quando quiser mais: entrar num canteiro.</p>
+    <div class="f-mao">` + ordem.map(c => fCarta({c:COR(c.id), icone:IC[c.id], naipe:c.sub, titulo:c.nome, passo:c.aberto?c.txt:"ainda fechado", fechada:!c.aberto, acao:`canteiro('${c.id}')`})).join("") + `</div>`;
 }
 function canteiro(id){
   if(id === "sombra") sombraPesado();
