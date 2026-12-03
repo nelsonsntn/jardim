@@ -357,7 +357,7 @@ function fFechar(){ const d = document.getElementById("f-ficha"); if(d && d.open
      toca ao trocar de aba (.f-abas button, .tabs [role=tab]) ou com fSomTransicao().
      Ajustes: fSomAlternar() liga/desliga; fSomEstado() devolve "Ligado"/"Desligado";
      elementos .fsom-estado recebem o texto. A escolha vale para todos os apps
-     (localStorage "familia-som", mesmo endereço nelsonsntn.github.io).
+     (localStorage "familia-som", mesmo endereço clarejo.com.br).
    ===================================================================== */
 (function(){
 const N={D3:146.83,E3:164.81,A3:220,D4:293.66,E4:329.63,Fs4:369.99,A4:440,B4:493.88,D5:587.33,Fs5:739.99,A5:880,D6:1174.66,A6:1760};
@@ -658,6 +658,11 @@ function fNoticias(){
 /*NOTICIAS-JS-FIM*/
 
 const NOTICIAS = [
+  {id:"2026-12-03-endereco", titulo:"Endereço novo: clarejo.com.br", itens:[
+    "Os apps da família ganharam casa própria. Agora o Jardim fica em clarejo.com.br/jardim, e o endereço antigo continua funcionando: ele traz você para cá.",
+    "Por ser um endereço novo, o navegador o trata como outro site: o que você tinha salvo no endereço antigo não veio junto, e o percurso recomeça aqui.",
+    "Se você tinha instalado o app no celular, abra clarejo.com.br/jardim e instale de novo. Depois pode apagar o ícone antigo."
+  ]},
   {id:"2026-12-03-sons", titulo:"Um som para abrir", itens:[
     "Agora o Jardim tem som próprio ao abrir: um passarinho e água pingando. Ao trocar de aba, uma gota d’água.",
     "Cada app da família tem a sua nota, e todas formam um mesmo acorde. No Largo, elas tocam juntas.",
@@ -1429,7 +1434,7 @@ function vCfg(){
       <p>O Jardim não pede crença a ninguém. Em todo rito há um silêncio livre: cada um faz dele o que quiser.</p></details>
     <button class="cartao" type="button" onclick="fSomAlternar()"><div class="etq">Sons</div><b>Abertura e troca de aba: <span class="fsom-estado">${fSomEstado()}</span></b><p class="discreto peq" style="margin:2px 0 0">Toque para ligar ou desligar. Vale para todos os apps.</p></button>
     <button class="cartao f-noti-ponto" type="button" onclick="fNoticias()"><div class="etq">Notícias <span class="fni-ponto"></span></div><b>O que mudou no Jardim</b><p class="discreto peq fni-sub" style="margin:2px 0 0"></p></button>
-    <button class="cartao" type="button" onclick="location.href='https://nelsonsntn.github.io/largo/'"><div class="etq">Largo</div><b>← Voltar ao Largo</b><p class="discreto peq" style="margin:2px 0 0">Todos os apps num lugar só</p></button>
+    <button class="cartao" type="button" onclick="location.href='https://clarejo.com.br/largo/'"><div class="etq">Largo</div><b>← Voltar ao Largo</b><p class="discreto peq" style="margin:2px 0 0">Todos os apps num lugar só</p></button>
     <button class="cartao" type="button" onclick="abrirAjuda()"><div class="etq">Ajuda</div><b>Telefones e onde procurar</b></button>
     <details><summary>Seu jardim (${S.jardim.length} ${S.jardim.length===1?"pessoa":"pessoas"})</summary><div id="ed-jardim">${editorJardim()}</div></details>
     <details><summary>Seu percurso</summary><p>Porta: ${S.porta.length} de ${PORTA.length}. Encontros: ${S.encontros}. Ritos feitos: ${S.ritos.filter(r => r.estado==="feito").length}. Pessoas lembradas: ${S.lembrados.length}.</p>
