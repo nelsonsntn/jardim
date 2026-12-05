@@ -664,6 +664,9 @@ function fNoticias(){
 /*NOTICIAS-JS-FIM*/
 
 const NOTICIAS = [
+  {id:"2026-12-05-largo", titulo:"Direto pelo Largo", itens:[
+    "Os caminhos do “Como está hoje?”, no Largo, agora abrem este app direto na prática certa, sem precisar procurar."
+  ]},
   {id:"2026-12-03-enxuta", titulo:"Jardim mais limpo", itens:[
     "A primeira página agora mostra só o que é do dia: o que está por vir e, enquanto durar, a Porta.",
     "Os canteiros foram para “＋ Acrescentar ao dia”, no fim da página. As abas Passagens e Mesa e a Sombra, logo abaixo das abas, continuam onde estavam."
@@ -1504,7 +1507,14 @@ function iniciar(){ S.iniciado = true; salvar(); }
 /* ================================================================ início */
 render();
 fNotiIniciar({lista:NOTICIAS, chave:"jardim-noticias", app:"Jardim", artigo:"no", jaUsava:localStorage.getItem(KEY) != null});
-if(!S.iniciado) boasVindas();
+/* ?abrir=sombra|perdi|consolar|mesa (vindo do Largo): vai direto à prática. Id desconhecido: abre normalmente.
+   A Sombra abre sempre, até antes das boas-vindas; a Mesa espera as boas-vindas. */
+function pedidoAbrir(){ try{ const u = new URL(location.href), a = u.searchParams.get("abrir"); if(!a) return null; u.searchParams.delete("abrir"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); return a; }catch(e){ return null; } }
+const ABRIR_SOMBRA = {sombra:sombraPesado, perdi:sombraPerdi, consolar:() => sessao("S7")};
+const abrirPedido = pedidoAbrir();
+if(abrirPedido && Object.hasOwn(ABRIR_SOMBRA, abrirPedido)) ABRIR_SOMBRA[abrirPedido]();
+else if(!S.iniciado) boasVindas();
+else if(abrirPedido === "mesa") irAba("mesa");
 if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
